@@ -16,6 +16,10 @@ in
           name = "wtchrs";
           email = "wtchr_@outlook.com";
         };
+
+        alias = {
+          lg = "log --abbrev-commit --graph --pretty=tformat:'%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ci) %Cblue%an <%ae>%Creset'";
+        };
       };
     };
 
