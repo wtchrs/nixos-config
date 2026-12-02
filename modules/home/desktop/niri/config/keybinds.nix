@@ -40,11 +40,12 @@
     };
 
     "Mod+P" = {
-      _props.hotkey-overlay-title = "Toggle float sticky";
+      _props.hotkey-overlay-title = "Toggle follow mode";
       spawn = [
-        "niri-float-sticky"
-        "-ipc"
-        "toggle_sticky"
+        "nirius"
+        "toggle-follow-mode"
+        "--policy"
+        "if-invisible"
       ];
     };
 

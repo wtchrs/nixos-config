@@ -26,11 +26,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    niri-float-sticky = {
-      url = "github:probeldev/niri-float-sticky";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     neru = {
       url = "github:y3owk1n/neru";
       inputs.nixpkgs.follows = "nixpkgs";

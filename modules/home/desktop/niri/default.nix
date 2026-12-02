@@ -1,20 +1,9 @@
 {
-  flake,
   pkgs,
   ...
 }:
 
 let
-  inherit (flake.inputs.niri-float-sticky.packages.${pkgs.stdenv.hostPlatform.system})
-    niri-float-sticky
-    ;
-
-  floatStickyLauncher = pkgs.writeShellApplication {
-    name = "niri-float-sticky-launcher";
-    runtimeInputs = [ niri-float-sticky ];
-    text = builtins.readFile ./scripts/niri-float-sticky-launch.sh;
-  };
-
   openGhosttyCwd = pkgs.writeShellApplication {
     name = "niri-open-ghostty-cwd";
     runtimeInputs = [ pkgs.jq ];
@@ -34,7 +23,7 @@ in
   ];
 
   home.packages = [
-    floatStickyLauncher
+    pkgs.nirius
     openGhosttyCwd
   ];
 
