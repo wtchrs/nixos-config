@@ -24,4 +24,23 @@ return {
       },
     },
   },
+
+  {
+    "NeogitOrg/neogit",
+    cmd = "Neogit",
+    keys = {
+      -- A lazy.nvim key handler makes LazyVim skip its default Lazygit mapping for this key.
+      {
+        "<leader>gg",
+        function()
+          require("neogit").open({ cwd = LazyVim.root.git() })
+        end,
+        desc = "Neogit (Root Dir)",
+      },
+    },
+    opts = {
+      diff_viewer = "codediff",
+      graph_style = "kitty",
+    },
+  },
 }

@@ -23,6 +23,7 @@ with pkgs.vimPlugins;
   inc-rename-nvim
   lazydev-nvim
   lualine-nvim
+  neogit
   noice-nvim
   nord-nvim
   nui-nvim
