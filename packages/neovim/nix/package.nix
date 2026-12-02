@@ -28,6 +28,16 @@ let
   treesitterRuntime = pkgs.symlinkJoin {
     name = "nvim-treesitter-runtime";
     paths = pkgs.vimPlugins.nvim-treesitter.withAllGrammars.dependencies;
+    # Query-only languages such as ecma, jsx, and html_tags have no grammar package,
+    # but other languages inherit their queries.
+    postBuild = ''
+      for dir in ${pkgs.vimPlugins.nvim-treesitter}/runtime/queries/*; do
+        lang=$(basename "$dir")
+        if [ ! -e "$out/queries/$lang" ]; then
+          ln -s "$dir" "$out/queries/$lang"
+        fi
+      done
+    '';
   };
 
   configRoot = pkgs.runCommand "${appName}-config" { } ''

@@ -26,6 +26,25 @@ vim.schedule(function()
       assert(LazyVim.treesitter.have(lang), "LazyVim does not recognize " .. lang)
     end
 
+    -- Neovim silently skips a missing inherited query, which drops most highlights.
+    for _, lang in ipairs(installed) do
+      for _, file in ipairs(vim.api.nvim_get_runtime_file("queries/" .. lang .. "/*.scm", true)) do
+        for line in io.lines(file) do
+          if not line:match("^;") then
+            break
+          end
+
+          local inherited = line:match("^;+%s*inherits%s*:?%s*(.+)$")
+          if inherited then
+            for base in inherited:gmatch("[^,%s()]+") do
+              local found = vim.api.nvim_get_runtime_file("queries/" .. base .. "/", true)
+              assert(#found > 0, file .. " inherits missing queries: " .. base)
+            end
+          end
+        end
+      end
+    end
+
     local fixtures = {
       lua = { "local answer = 42", "return answer" },
       nix = { "{", "  answer = 42;", "}" },
