@@ -7,6 +7,7 @@
     pkgs.appimageTools.defaultFhsEnvArgs.multiPkgs pkgs
     ++ (with pkgs; [
       gtk3
+      libsecret
 
       icu
       libclang.lib
