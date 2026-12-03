@@ -71,10 +71,7 @@ in
     priority = 100;
   };
 
-  services.earlyoom = {
-    enable = true;
-    enableNotifications = true;
-  };
+  services.earlyoom.enable = true;
 
   # Do not change after installation.
   system.stateVersion = "26.05";
