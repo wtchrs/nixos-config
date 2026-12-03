@@ -64,6 +64,13 @@ Use a project's development shell or direnv for its dependencies and tool
 versions before launching Neovim. Inspect formatter and linter paths with
 `:ConformInfo` and `:LintInfo`.
 
+## Project-local configuration
+
+The `exrc` option is enabled. Neovim runs a `.nvim.lua` file from the current
+directory or a parent directory after you approve it with `:trust`. Neovim asks
+again when the file changes. Use it for project-specific settings, such as LSP
+server settings through `vim.lsp.config()`.
+
 ## Treesitter parsers
 
 Treesitter parsers and queries are bundled by Nix and loaded from the Nix store.

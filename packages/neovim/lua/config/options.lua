@@ -11,6 +11,9 @@ vim.opt.shiftwidth = 4
 -- Set rounded border for default
 vim.o.winborder = "rounded"
 
+-- Run project-local .nvim.lua files that were approved with :trust.
+vim.o.exrc = true
+
 -- Dropbar provides the statusline breadcrumbs.
 vim.g.trouble_lualine = false
 

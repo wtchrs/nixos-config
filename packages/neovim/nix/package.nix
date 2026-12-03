@@ -66,6 +66,7 @@ let
     vim.g.java_test_dir = "${pkgs.vscode-extensions.vscjava.vscode-java-test}/share/vscode/extensions/vscjava.vscode-java-test/server"
     local initLazy = require("config.lazy")
     initLazy("${lazyPath}", "${treesitterRuntime}", configDir)
+    require("config.exrc")
     EOF
   '';
 
