@@ -52,7 +52,24 @@ in
 
     in
     {
-      formatter = pkgs.nixfmt;
+      # treefmt-nix also provides the `formatter` output and `checks.treefmt`.
+      treefmt = {
+        projectRootFile = "flake.nix";
+
+        programs = {
+          nixfmt.enable = true;
+          stylua.enable = true;
+          gofmt.enable = true;
+          shfmt = {
+            enable = true;
+            indent_size = 2;
+          };
+        };
+
+        # shfmt would collapse the hand-aligned color table.
+        settings.formatter.shfmt.excludes = [ "modules/home/shell/lsd/ls_colors.sh" ];
+      };
+
       checks =
         hostChecks
         // homeChecks

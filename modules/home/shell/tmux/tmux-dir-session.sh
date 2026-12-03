@@ -57,7 +57,7 @@ getSessionList() {
           | .names[$name] = true
         end
     )
-  ' <<< "$output"
+  ' <<<"$output"
 }
 
 isSessionDup() {
@@ -69,7 +69,7 @@ isSessionDup() {
   local sessions="$1"
   local session_name="$2"
 
-  jq -e --arg v "$session_name" '(.names // {})[$v] == true' <<< "$sessions" >/dev/null
+  jq -e --arg v "$session_name" '(.names // {})[$v] == true' <<<"$sessions" >/dev/null
 }
 
 mkSessionName() {
@@ -129,7 +129,7 @@ dir="$(pwd -P)"
 sessions=$(getSessionList)
 
 # Get session name corresponding to `dir` from `sessions`
-session=$(jq -r --arg v "$dir" '(.by_path // {})[$v] // empty' <<< "$sessions")
+session=$(jq -r --arg v "$dir" '(.by_path // {})[$v] // empty' <<<"$sessions")
 
 # Generate session if not existing
 if [[ -z "$session" ]]; then

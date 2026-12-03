@@ -66,7 +66,8 @@ fi
 
 sep=$(printf ' \033[2m·\033[0m ')
 parts=()
-m="$model"; [ -n "$effort" ] && m="$m $effort"
+m="$model"
+[ -n "$effort" ] && m="$m $effort"
 [ -n "$m" ] && parts+=("$(printf '\033[36m%s\033[0m' "$m")")
 [ -n "$dir" ] && parts+=("$(printf '\033[34m%s\033[0m' "$(basename "$dir")")")
 [ -n "$five" ] && parts+=("$(printf '\033[35m5h %.0f%%\033[0m' "$five")")

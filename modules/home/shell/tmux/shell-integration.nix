@@ -2,10 +2,14 @@
 let
   tmuxDirSession = pkgs.writeShellApplication {
     name = "tmux-dir-session";
-    runtimeInputs = with pkgs; [ tmux jq ];
+    runtimeInputs = with pkgs; [
+      tmux
+      jq
+    ];
     text = builtins.readFile ./tmux-dir-session.sh;
   };
-in {
+in
+{
   programs.bash.shellAliases = {
     tmux = "${tmuxDirSession}/bin/tmux-dir-session";
   };

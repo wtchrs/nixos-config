@@ -8,8 +8,8 @@ layout=$(niri msg -j windows)
 
 # Fallback if layout is empty or not a json
 if ! jq -e . >/dev/null 2>&1 <<<"$layout"; then
-    ghostty &
-    exit 0
+  ghostty &
+  exit 0
 fi
 
 focused_node=$(echo "$layout" | jq -r '.. | select(.is_focused? == true)')
@@ -18,8 +18,8 @@ app_id=$(echo "$focused_node" | jq -r '.app_id // empty')
 
 # Fallback if no focused window or not Ghostty
 if [[ -z "$focused_pid" ]] || [[ "${app_id,,}" != *"ghostty"* ]]; then
-    ghostty &
-    exit 0
+  ghostty &
+  exit 0
 fi
 
 # pgrep exits 1 when Ghostty has no child process; fall back to the Ghostty PID.
@@ -28,8 +28,8 @@ target_pid="${child_pid:-$focused_pid}"
 cwd=$(readlink "/proc/${target_pid}/cwd")
 
 if [[ -d "$cwd" ]]; then
-    ghostty --working-directory="$cwd" &
+  ghostty --working-directory="$cwd" &
 else
-    # Fallback if directory resolution fails
-    ghostty &
+  # Fallback if directory resolution fails
+  ghostty &
 fi

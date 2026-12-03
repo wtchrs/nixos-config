@@ -44,49 +44,49 @@ _:
       #  alt-gray       | #8787AF   | 103
       #  alt-dark-gray  | #5F5F87   | 60
 
-      user = 182;             # nord-purple
-      group = 110;            # nord-arctic-blue
+      user = 182; # nord-purple
+      group = 110; # nord-arctic-blue
       permission = {
-        read = 222;           # nord-yellow
-        write = 173;          # nord-orange
-        exec = 167;           # nord-red
-        exec-sticky = 151;    # nord-aurora-green
-        no-access = 103;      # alt-gray
-        octal = 110;          # nord-arctic-blue
-        acl = 109;            # nord-frost-blue
-        context = 188;        # nord-light-gray
+        read = 222; # nord-yellow
+        write = 173; # nord-orange
+        exec = 167; # nord-red
+        exec-sticky = 151; # nord-aurora-green
+        no-access = 103; # alt-gray
+        octal = 110; # nord-arctic-blue
+        acl = 109; # nord-frost-blue
+        context = 188; # nord-light-gray
       };
       date = {
-        hour-old = 146;       # alt-light-gray
-        day-old = 103;        # alt-gray
-        older = 60;           # alt-dark-gray
+        hour-old = 146; # alt-light-gray
+        day-old = 103; # alt-gray
+        older = 60; # alt-dark-gray
       };
       size = {
-        none = 238;           # nord-gray
-        small = 151;          # nord-aurora-green
-        medium = 109;         # nord-frost-blue
-        large = 167;          # nord-red
+        none = 238; # nord-gray
+        small = 151; # nord-aurora-green
+        medium = 109; # nord-frost-blue
+        large = 167; # nord-red
       };
       inode = {
-        valid = 188;          # nord-light-gray
-        invalid = 167;        # nord-red
+        valid = 188; # nord-light-gray
+        invalid = 167; # nord-red
       };
       links = {
-        valid = 110;          # nord-arctic-blue
-        invalid = 167;        # nord-red
+        valid = 110; # nord-arctic-blue
+        invalid = 167; # nord-red
       };
-      tree-edge = 152;        # nord-frost-green
+      tree-edge = 152; # nord-frost-green
       git-status = {
-        default = 238;        # nord-gray
-        unmodified = 238;     # nord-gray
-        ignored = 238;        # nord-gray
-        new-in-index = 152;   # nord-frost-green
+        default = 238; # nord-gray
+        unmodified = 238; # nord-gray
+        ignored = 238; # nord-gray
+        new-in-index = 152; # nord-frost-green
         new-in-workdir = 109; # nord-frost-blue
-        typechange = 151;     # nord-aurora-green
-        deleted = 167;        # nord-red
-        renamed = 109;        # nord-frost-blue
-        modified = 110;       # nord-arctic-blue
-        conflicted = 167;     # nord-red
+        typechange = 151; # nord-aurora-green
+        deleted = 167; # nord-red
+        renamed = 109; # nord-frost-blue
+        modified = 110; # nord-arctic-blue
+        conflicted = 167; # nord-red
       };
     };
 

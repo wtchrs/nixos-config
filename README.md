@@ -15,7 +15,7 @@ Personal Nix flake for NixOS hosts and standalone Home Manager profiles.
 ## Layout
 
 - `flake.nix`: delegates flake assembly to `nixos-unified`.
-- `modules/flake-parts/`: defines flake outputs, checks, dev shells, modules, packages, and overlays.
+- `modules/flake-parts/`: defines flake outputs, checks, the treefmt formatter, dev shells, modules, packages, and overlays.
 - `configurations/nixos/<host>/default.nix`: entry point for each NixOS host.
 - `configurations/home/<profile>/default.nix`: entry point for each standalone Home Manager profile.
 - `modules/nixos/`: shared NixOS modules.
@@ -51,6 +51,16 @@ Run checks:
 ```bash
 nix flake check
 ```
+
+Format files:
+
+```bash
+nix fmt
+```
+
+`nix fmt` runs treefmt with nixfmt, stylua, gofmt, and shfmt.
+The formatter configuration is in `modules/flake-parts/checks.nix`.
+`nix flake check` also runs `checks.<system>.treefmt`, which fails when a file is not formatted.
 
 ## Windows Programs
 

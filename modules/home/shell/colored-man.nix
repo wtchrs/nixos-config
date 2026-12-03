@@ -16,7 +16,8 @@ let
     export MANPAGER='less'
     export GROFF_NO_SGR=1
   '';
-in {
+in
+{
   programs.bash.initExtra = initScript;
   programs.zsh.initContent = initScript;
 }
