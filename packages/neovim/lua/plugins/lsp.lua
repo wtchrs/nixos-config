@@ -106,6 +106,10 @@ return {
       -- Enable awk_ls
       opts.servers.awk_ls = true
 
+      -- Replace the Nix extra's nil_ls with nixd, which also completes NixOS options.
+      opts.servers.nil_ls = false
+      opts.servers.nixd = true
+
       opts.servers.tailwindcss = vim.tbl_deep_extend("force", opts.servers.tailwindcss or {}, {
         settings = {
           tailwindCSS = {

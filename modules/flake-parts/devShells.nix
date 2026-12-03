@@ -5,7 +5,6 @@
       devShells.default = pkgs.mkShell {
         packages = with pkgs; [
           # Nix
-          nil
           nixd
           nixfmt
           statix

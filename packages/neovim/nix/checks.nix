@@ -3,7 +3,7 @@
 let
   externalTools = pkgs.runCommand "neovim-external-tools" { } ''
     mkdir -p "$out/bin"
-    for tool in git gcc make cmake nil stylua statix pyright-langserver \
+    for tool in git gcc make cmake nixd stylua statix pyright-langserver \
       dlv codelldb js-debug-adapter jdtls javac rg fd xxd tree-sitter; do
       cp ${pkgs.coreutils}/bin/true "$out/bin/$tool"
     done

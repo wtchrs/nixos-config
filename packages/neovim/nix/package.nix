@@ -101,7 +101,7 @@ let
     dockerfile-language-server
     docker-compose-language-service
     gopls
-    nil
+    nixd
     lua-language-server
     pyright
     ruff

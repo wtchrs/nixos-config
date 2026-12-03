@@ -33,7 +33,7 @@ vim.schedule(function()
       "docker-langserver",
       "docker-compose-langserver",
       "gopls",
-      "nil",
+      "nixd",
       "lua-language-server",
       "pyright-langserver",
       "ruff",
@@ -70,7 +70,7 @@ vim.schedule(function()
       "gcc",
       "make",
       "cmake",
-      "nil",
+      "nixd",
       "stylua",
       "statix",
       "pyright-langserver",
@@ -113,9 +113,10 @@ vim.schedule(function()
     -- LazyVim's use_mason is local, so check its input and its effect.
     -- Without mason-lspconfig, use_mason is false and LazyVim enables each server itself.
     assert(not LazyVim.has("mason-lspconfig.nvim"), "mason-lspconfig must stay disabled")
-    for _, name in ipairs({ "astro", "jsonls" }) do
+    for _, name in ipairs({ "astro", "jsonls", "nixd" }) do
       assert(vim.lsp.is_enabled(name), name .. " was not enabled with the bundled server")
     end
+    assert(not vim.lsp.is_enabled("nil_ls"), "nil_ls must stay disabled in favor of nixd")
     local astro_plugin
     for _, plugin in ipairs(lsp_opts.servers.vtsls.settings.vtsls.tsserver.globalPlugins) do
       if plugin.name == "@astrojs/ts-plugin" then
