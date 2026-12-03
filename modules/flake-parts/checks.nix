@@ -48,6 +48,10 @@ in
       treefmt = {
         projectRootFile = "flake.nix";
 
+        # A `path:` flake source includes .git. The check then runs `git commit` in
+        # the copied repository, which has nothing to commit and fails.
+        projectRoot = lib.cleanSource root;
+
         programs = {
           nixfmt.enable = true;
           stylua.enable = true;
