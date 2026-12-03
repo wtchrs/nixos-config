@@ -1,11 +1,18 @@
 { lib, pkgs, ... }:
 
 {
-  # enable flake
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix = {
+    # enable flake
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+
+    # Flakes provide nixpkgs, so keep NIX_PATH free of the legacy channels path.
+    channel.enable = false;
+
+    optimise.automatic = true;
+  };
 
   # Collect old generations of all profiles, including Home Manager, every week.
   # --keep-one keeps every live direnv gcroot regardless of age, so the last
