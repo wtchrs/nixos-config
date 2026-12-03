@@ -8,7 +8,30 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: cachix/install-nix-action@v31
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
       - name: Check flake evaluation
         run: nix flake check --no-build --all-systems --show-trace
+
+  build-checks:
+    runs-on: ubuntu-latest
+    steps:
+      # The checks need about 11 GiB of store paths: the Neovim closure is 7.7 GiB
+      # and the win-run closure with the Proton runtime is 3.1 GiB.
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      # The check job only evaluates the host and home configurations. They are too
+      # large to build here, so build every other x86_64-linux check.
+      - name: Build checks
+        run: |
+          checks=$(nix eval --json .#checks.x86_64-linux --apply builtins.attrNames \
+            | jq -r '.[] | select((startswith("nixos-") or startswith("home-")) | not)')
+
+          installables=()
+          for check in $checks; do
+            installables+=(".#checks.x86_64-linux.$check")
+          done
+
+          nix build --no-link --print-build-logs "${installables[@]}"
