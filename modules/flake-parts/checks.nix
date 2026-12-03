@@ -37,14 +37,6 @@ in
         touch $out
       '';
 
-      proton = flakeConfig.flake.lib.proton-runtime { inherit lib pkgs; };
-      winRunPackage = pkgs.callPackage ../home/programs/win-run/package.nix {
-        protonRuntime = proton.package.steamcompattool;
-      };
-      winRunCheck = winRunPackage.overrideAttrs {
-        doCheck = true;
-      };
-
       neovimChecks = import ../../packages/neovim/nix/checks.nix {
         inherit pkgs;
         inherit (self'.packages) neovim;
@@ -77,9 +69,10 @@ in
         // {
           statix = statixCheck;
           zsh-startup = self'.packages.zsh-startup;
+          tms = self'.packages.tms;
         }
         // lib.optionalAttrs (system == "x86_64-linux") {
-          win-run = winRunCheck;
+          win-run = self'.packages.win-run;
         };
     };
 }

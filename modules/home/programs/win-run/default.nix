@@ -11,9 +11,7 @@ let
   proton = self.lib.proton-runtime { inherit lib pkgs; };
   steamCompatManagedByNixOS = osConfig != null && (osConfig.programs.steam.enable or false);
 
-  winRun = pkgs.callPackage ./package.nix {
-    protonRuntime = proton.package.steamcompattool;
-  };
+  winRun = self.packages.${pkgs.stdenv.hostPlatform.system}.win-run;
 
   windowsMimeTypes = {
     exe = [

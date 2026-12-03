@@ -11,6 +11,8 @@ Personal Nix flake for NixOS hosts and standalone Home Manager profiles.
 - `overlays`: package overlays used by this flake
 - `packages.<system>.neovim`: the configured Neovim; run it with `nix run github:wtchrs/nixos-config#neovim`
 - `packages.<system>.zsh-startup`: measures interactive zsh startup and compares saved reports; run `nix run .#zsh-startup -- --help`
+- `packages.<system>.tms`: the tmux session selector bound to `prefix s`
+- `packages.x86_64-linux.win-run`: the Windows program launcher used by `homeModules.programs-win-run`
 
 ## Layout
 
