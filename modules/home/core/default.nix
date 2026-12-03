@@ -26,7 +26,6 @@
     ripgrep
     jq
     yq-go
-    fzf
 
     # Command-line utilities
     cowsay

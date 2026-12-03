@@ -14,6 +14,5 @@
     imagemagick
     pandoc
     exiftool
-    ripgrep
   ];
 }
