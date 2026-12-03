@@ -21,61 +21,63 @@
     ./misc/portal.nix
   ];
 
-  home.packages =
-    with pkgs;
-    [
-      # D-Bus prompt service for pinentry-gnome3 outside GNOME.
-      gcr_3
+  home = {
+    packages =
+      with pkgs;
+      [
+        # D-Bus prompt service for pinentry-gnome3 outside GNOME.
+        gcr_3
 
-      # Control brightness
-      brightnessctl
+        # Control brightness
+        brightnessctl
 
-      # Control wlroots
-      wlrctl
+        # Control wlroots
+        wlrctl
 
-      # Set theme for QT apps
-      kdePackages.qt6ct
+        # Set theme for QT apps
+        kdePackages.qt6ct
 
-      # Manage JetBrains IDEs
-      jetbrains-toolbox
+        # Manage JetBrains IDEs
+        jetbrains-toolbox
 
-      # browser
-      flake.inputs.zen-browser.packages.${stdenv.hostPlatform.system}.default
-      chromium
+        # browser
+        flake.inputs.zen-browser.packages.${stdenv.hostPlatform.system}.default
+        chromium
 
-      # file manager
-      nautilus
+        # file manager
+        nautilus
 
-      # file sharing
-      # Open TCP/UDP port 53317 if you can't receive files
-      localsend
+        # file sharing
+        # Open TCP/UDP port 53317 if you can't receive files
+        localsend
 
-      # image viewer
-      loupe
+        # image viewer
+        loupe
 
-      # video player
-      celluloid
+        # video player
+        celluloid
 
-      # screenshot
-      grim
-      slurp
+        # screenshot
+        grim
+        slurp
 
-      # efficient learning using flashcards
-      anki
+        # efficient learning using flashcards
+        anki
 
-      # CLI music player
-      cliamp
-    ]
-    ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform spotify) spotify;
+        # CLI music player
+        cliamp
+      ]
+      ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform spotify) spotify;
 
-  home.sessionPath = [
-    "$HOME/.local/share/JetBrains/Toolbox/scripts"
-  ];
+    sessionPath = [
+      "$HOME/.local/share/JetBrains/Toolbox/scripts"
+    ];
 
-  home.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "qt6ct";
-    # nixpkgs Electron and Chromium wrappers read this to enable Wayland and the Wayland IME.
-    NIXOS_OZONE_WL = "1";
+    sessionVariables = {
+      QT_QPA_PLATFORMTHEME = "qt6ct";
+      # nixpkgs Electron and Chromium wrappers read this to enable Wayland and the Wayland IME.
+      NIXOS_OZONE_WL = "1";
+    };
   };
 
   programs = {

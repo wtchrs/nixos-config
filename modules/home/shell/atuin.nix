@@ -17,41 +17,43 @@ let
     '';
 in
 {
-  programs.atuin = {
-    enable = true;
+  programs = {
+    atuin = {
+      enable = true;
 
-    # The bash and zsh init below replace these integrations, which run
-    # `atuin init` at every shell start.
-    enableBashIntegration = false;
-    enableZshIntegration = false;
+      # The bash and zsh init below replace these integrations, which run
+      # `atuin init` at every shell start.
+      enableBashIntegration = false;
+      enableZshIntegration = false;
 
-    settings = {
-      auto_sync = true;
-      sync_frequency = "5m";
-      sync_address = "https://atuin.wtchrs.xyz";
+      settings = {
+        auto_sync = true;
+        sync_frequency = "5m";
+        sync_address = "https://atuin.wtchrs.xyz";
 
-      search_mode = "daemon-fuzzy";
-      filter_mode = "host";
+        search_mode = "daemon-fuzzy";
+        filter_mode = "host";
 
-      daemon = {
-        enabled = true;
-        autostart = true;
+        daemon = {
+          enabled = true;
+          autostart = true;
+        };
+
+        store_failed = true;
       };
-
-      store_failed = true;
     };
+
+    bash.initExtra = ''
+      if [[ :$SHELLOPTS: =~ :(vi|emacs): ]]; then
+        source "${pkgs.bash-preexec}/share/bash/bash-preexec.sh"
+        source ${atuinInit "bash"}
+      fi
+    '';
+
+    zsh.initContent = ''
+      if [[ $options[zle] = on ]]; then
+        source ${atuinInit "zsh"}
+      fi
+    '';
   };
-
-  programs.bash.initExtra = ''
-    if [[ :$SHELLOPTS: =~ :(vi|emacs): ]]; then
-      source "${pkgs.bash-preexec}/share/bash/bash-preexec.sh"
-      source ${atuinInit "bash"}
-    fi
-  '';
-
-  programs.zsh.initContent = ''
-    if [[ $options[zle] = on ]]; then
-      source ${atuinInit "zsh"}
-    fi
-  '';
 }
