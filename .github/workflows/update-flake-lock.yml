@@ -1,0 +1,25 @@
+name: Update flake.lock
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every Monday at 09:00 KST.
+    - cron: "0 0 * * 1"
+
+jobs:
+  update-flake-lock:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - uses: DeterminateSystems/update-flake-lock@v29
+        with:
+          # GitHub does not run workflows for a pull request that GITHUB_TOKEN opens.
+          # Store a token with Contents and Pull requests write access as
+          # GH_TOKEN_FOR_UPDATES to run the flake checks on the pull request.
+          token: ${{ secrets.GH_TOKEN_FOR_UPDATES || github.token }}
+          commit-msg: "chore(flake): update flake.lock"
+          pr-title: "chore(flake): update flake.lock"
