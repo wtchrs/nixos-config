@@ -95,6 +95,12 @@ in
     # live tree of systemd jobs on the boot/poweroff console.
     bootvine.enable = true;
     blueman.enable = true;
+    btrfs.autoScrub = {
+      enable = true;
+      # The NVMe uses the "none" I/O scheduler, so the unit's idle I/O class has no effect.
+      limit = "300M";
+    };
+    fwupd.enable = true;
     earlyoom = {
       enable = true;
       enableNotifications = true;
