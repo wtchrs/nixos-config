@@ -3,7 +3,6 @@
 let
   inherit (flake) self;
   username = "archlinux";
-  hostName = "notebook";
 in
 {
   imports = [
@@ -21,10 +20,6 @@ in
     self.homeModules.development-database-tools
     self.homeModules.identity-git-gpg
   ];
-
-  _module.args = {
-    inherit username hostName;
-  };
 
   home = {
     inherit username;

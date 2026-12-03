@@ -36,7 +36,7 @@ in
   ];
 
   _module.args = {
-    inherit username hostName;
+    inherit username;
   };
 
   nixpkgs.hostPlatform = "aarch64-linux";
@@ -86,16 +86,6 @@ in
     self.homeModules.documents
     self.homeModules.nixos
     self.homeModules.identity-git-gpg
-    (_: {
-      _module.args = {
-        inherit username hostName;
-      };
-
-      home = {
-        inherit username;
-        homeDirectory = "/home/${username}";
-        stateVersion = "26.05";
-      };
-    })
+    (_: { home.stateVersion = "26.05"; })
   ];
 }
