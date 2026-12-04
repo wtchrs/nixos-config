@@ -1,4 +1,5 @@
 {
+  config,
   flake,
   lib,
   pkgs,
@@ -91,12 +92,39 @@ in
     }
   ];
 
+  # Calculation engines for the Calculator launcher plugin.
+  home.packages = [
+    pkgs.libqalculate
+    pkgs.numbat
+  ];
+
   programs.dank-material-shell = {
     enable = true;
     systemd.enable = true;
 
     # Use the nixpkgs build: it has a binary cache and matches the nixpkgs dux-greeter version.
     package = pkgs.dux-shell;
+
+    # Plugin settings make plugin_settings.json a read-only store link, so the settings GUI cannot save changes.
+    # The attribute name is the settings key, so it must match the manifest id.
+    plugins.calculator = {
+      # The upstream tags stop at 0.3.3; this main commit is plugin version 0.3.6.
+      src = pkgs.fetchFromGitHub {
+        owner = "rochacbruno";
+        repo = "DankCalculator";
+        rev = "de63b2a40b823d6c08fb17dcf772251cf697e1e6";
+        hash = "sha256-F03y+758ISswbJ4SquIza4yD4dvgSVQTe/YFeB0MWIg=";
+      };
+      settings = {
+        trigger = "=";
+        noTrigger = false;
+        calcEngine = "qalc";
+        keepLastResults = "10";
+        persistHistoryOnFile = true;
+        # The default history file is in the plugin directory, which is a read-only store path.
+        historyFilePath = "${config.xdg.stateHome}/dms/calculator_history.json";
+      };
+    };
 
     settings = {
       # Prevent legacy migrations from changing defaults in this sparse config.
