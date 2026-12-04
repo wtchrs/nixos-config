@@ -40,6 +40,9 @@
         # Manage JetBrains IDEs
         jetbrains-toolbox
 
+        # Intercept and debug HTTP(S) traffic
+        httptoolkit
+
         # browser
         flake.inputs.zen-browser.packages.${stdenv.hostPlatform.system}.default
         chromium
