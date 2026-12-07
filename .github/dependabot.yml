@@ -1,6 +1,21 @@
 version: 2
 
 updates:
+  - package-ecosystem: nix
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    commit-message:
+      prefix: chore(flake)
+    # Open one pull request that updates every flake input.
+    groups:
+      flake-inputs:
+        patterns:
+          - "*"
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
