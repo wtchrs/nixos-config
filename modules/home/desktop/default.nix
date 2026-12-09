@@ -50,6 +50,11 @@
         # file manager
         nautilus
 
+        # file archive
+        file-roller
+        unar
+        _7zz
+
         # file sharing
         # Open TCP/UDP port 53317 if you can't receive files
         localsend
