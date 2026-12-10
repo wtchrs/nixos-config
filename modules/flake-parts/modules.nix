@@ -29,6 +29,7 @@ _:
       programs-neru = import ../home/programs/neru.nix;
       programs-win-run = import ../home/programs/win-run;
       graphics-develop-vscode = import ../home/desktop/dev/vscode;
+      graphics-develop-zed = import ../home/desktop/dev/zed;
 
       identity-git-gpg = import ../home/identity/git-gpg.nix;
     };
