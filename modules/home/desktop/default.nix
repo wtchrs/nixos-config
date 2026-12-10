@@ -9,6 +9,7 @@
   imports = [
     ./niri
     ./labwc
+    ./umbriel
     ./desktopShell.nix
     ./ghostty.nix
     ./obsidian.nix

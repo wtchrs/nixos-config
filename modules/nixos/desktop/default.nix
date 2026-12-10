@@ -16,6 +16,7 @@
   programs = {
     niri.enable = true;
     labwc.enable = true;
+    umbriel.enable = true;
 
     appimage = {
       enable = true;
