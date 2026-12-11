@@ -24,6 +24,8 @@
     accentStrong = "#5e81ac"; # nord10
     accentBright = "#88c0d0"; # nord8
     accentAlt = "#8fbcbb"; # nord7
+    # A warm accent that stands apart from the frost accents.
+    accentWarm = "#d08770"; # nord12
   };
 
   # The terminal default colors and the 16 ANSI colors.
