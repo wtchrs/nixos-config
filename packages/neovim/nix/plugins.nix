@@ -25,7 +25,6 @@ with pkgs.vimPlugins;
   lualine-nvim
   neogit
   noice-nvim
-  nord-nvim
   nui-nvim
   nvim-dap
   nvim-dap-go
@@ -57,6 +56,11 @@ with pkgs.vimPlugins;
   vim-startuptime
   which-key-nvim
 
+  # lazy.nvim looks up the spec name, which differs from the nixpkgs pname.
+  {
+    name = "nord.nvim";
+    path = gbprod-nord;
+  }
   {
     name = "mini.ai";
     path = mini-nvim;
