@@ -20,6 +20,9 @@ return {
       on_highlights = function(highlights, colors)
         highlights.NormalMode = { fg = highlights.CursorLineNr.fg }
 
+        -- The tabline draws Bufferline groups over TabLineFill, so its background shows behind them.
+        highlights.TabLineFill.bg = colors.none
+
         -- The colorscheme colors Neogit diff text green and red on a neutral background.
         -- Use green and red tints with light text instead.
         -- The tint gets stronger from a line to the cursor line to a changed word.
