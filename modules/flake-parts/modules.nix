@@ -34,7 +34,10 @@ _:
       identity-git-gpg = import ../home/identity/git-gpg.nix;
     };
 
-    lib.proton-runtime = import ../../lib/proton-runtime.nix;
+    lib = {
+      colors = import ../../lib/colors.nix;
+      proton-runtime = import ../../lib/proton-runtime.nix;
+    };
 
     overlays = {
       catnap = import ../../overlays/catnap;

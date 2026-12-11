@@ -24,6 +24,7 @@ Personal Nix flake for NixOS hosts and standalone Home Manager profiles.
 - `modules/home/`: shared Home Manager modules.
 - `overlays/`: local package overlays.
 - `packages/neovim/`: Neovim configuration and package. See [its README](packages/neovim/README.md).
+- `lib/colors.nix`: the hand-written colors exported as `lib.colors`. Configurations reference its role names. Built-in app themes are selected by name in their own modules.
 - `lib/proton-runtime.nix`: shared Proton runtime helper exported as `lib.proton-runtime`.
 
 ## Shared Modules

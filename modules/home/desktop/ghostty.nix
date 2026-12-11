@@ -1,3 +1,8 @@
+{ flake, ... }:
+
+let
+  colors = flake.self.lib.colors;
+in
 {
   home.sessionVariables.TERMINAL = "ghostty";
 
@@ -5,7 +10,7 @@
     enable = true;
 
     settings = {
-      theme = "nord";
+      theme = "custom";
 
       cursor-style = "block";
       cursor-style-blink = true;
@@ -46,37 +51,37 @@
     };
 
     themes = {
-      nord = {
-        background = "#000000";
-        foreground = "#eceff4";
-        cursor-color = "#d8dee9";
+      custom = {
+        background = colors.terminal.background;
+        foreground = colors.terminal.foreground;
+        cursor-color = colors.terminal.cursor;
         background-opacity = 0.65;
 
         palette = [
           # black
-          "0=#3b4252"
-          "8=#4c566a"
+          "0=${colors.terminal.black}"
+          "8=${colors.terminal.brightBlack}"
           # red
-          "1=#bf616a"
-          "9=#bf616a"
+          "1=${colors.terminal.red}"
+          "9=${colors.terminal.brightRed}"
           # green
-          "2=#a3be8c"
-          "10=#a3be8c"
+          "2=${colors.terminal.green}"
+          "10=${colors.terminal.brightGreen}"
           # yellow
-          "3=#ebcb8b"
-          "11=#ebcb8b"
+          "3=${colors.terminal.yellow}"
+          "11=${colors.terminal.brightYellow}"
           # blue
-          "4=#81a1c1"
-          "12=#81a1c1"
+          "4=${colors.terminal.blue}"
+          "12=${colors.terminal.brightBlue}"
           # magenta
-          "5=#b48ead"
-          "13=#b48ead"
+          "5=${colors.terminal.magenta}"
+          "13=${colors.terminal.brightMagenta}"
           # cyan
-          "6=#88c0d0"
-          "14=#8fbcbb"
+          "6=${colors.terminal.cyan}"
+          "14=${colors.terminal.brightCyan}"
           # white
-          "7=#e5e9f0"
-          "15=#eceff4"
+          "7=${colors.terminal.white}"
+          "15=${colors.terminal.brightWhite}"
         ];
       };
     };

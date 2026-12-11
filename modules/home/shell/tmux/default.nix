@@ -1,6 +1,8 @@
-{ pkgs, ... }:
+{ flake, pkgs, ... }:
 
 let
+  colors = flake.self.lib.colors;
+
   # Switch to English so the IME does not intercept tmux shortcut keys.
   enterPrefix = ''
     run-shell ' \
@@ -34,10 +36,10 @@ in
         plugin = dotbar;
         extraConfig = ''
           set -g @tmux-dotbar-bg "default"
-          set -g @tmux-dotbar-fg "#616e88"
-          set -g @tmux-dotbar-fg-current "#d8dee9"
-          set -g @tmux-dotbar-fg-session "#8fbcbb"
-          set -g @tmux-dotbar-fg-prefix "#81a1c1"
+          set -g @tmux-dotbar-fg "${colors.ui.muted}"
+          set -g @tmux-dotbar-fg-current "${colors.ui.foreground}"
+          set -g @tmux-dotbar-fg-session "${colors.ui.accentAlt}"
+          set -g @tmux-dotbar-fg-prefix "${colors.ui.accent}"
 
           set -g @tmux-dotbar-right true
           set -g @tmux-dotbar-rounded false
@@ -134,13 +136,13 @@ in
       set -g status-left-length 30
 
       # message style
-      set -g message-style "bg=#3b4252,fg=#eceff4,fill=#3b4252"
+      set -g message-style "bg=${colors.ui.surface},fg=${colors.ui.foregroundBright},fill=${colors.ui.surface}"
 
       # pane border setting
       set -g pane-border-status bottom
       set -g pane-border-format ""
-      set -g pane-border-style "fg=#4c566a,bg=default"
-      set -g pane-active-border-style "fg=#81a1c1,bg=default"
+      set -g pane-border-style "fg=${colors.ui.faint},bg=default"
+      set -g pane-active-border-style "fg=${colors.ui.accent},bg=default"
     '';
   };
 }

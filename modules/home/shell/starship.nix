@@ -1,8 +1,11 @@
 # Based on original gist by aiden1999
 # Source: https://gist.github.com/aiden1999/509a54e7665c6da1b115c24686eac14c
 
-{ lib, ... }:
+{ flake, lib, ... }:
 
+let
+  colors = flake.self.lib.colors;
+in
 {
   programs.starship = {
     enable = true;
@@ -11,59 +14,44 @@
       "$schema" = "https://starship.rs/config-schema.json";
 
       format = lib.concatStrings [
-        "[](nord10)"
-        "$os$username[@](bg:nord10 fg:nord0)$hostname$sudo$nix_shell$shlvl"
-        "[](bg:nord9 fg:nord10)"
+        "[](accentStrong)"
+        "$os$username[@](bg:accentStrong fg:background)$hostname$sudo$nix_shell$shlvl"
+        "[](bg:accent fg:accentStrong)"
         "$directory"
-        "[](bg:nord8 fg:nord9)"
+        "[](bg:accentBright fg:accent)"
         "$git_branch$git_metrics$git_status"
-        "[](bg:nord7 fg:nord8)"
+        "[](bg:accentAlt fg:accentBright)"
         "($package$bun$c$cmake$deno$dotnet$elixir$erlang$gleam$golang$haskell"
         "$helm$java$julia$kotlin$gradle$lua$nodejs$php$python$ruby$rust"
-        "$scala$swift$terraform$typst$vagrant$zig[ ](fg:nord0 bg:nord7))"
-        "[](bg:nord4 fg:nord7)"
+        "$scala$swift$terraform$typst$vagrant$zig[ ](fg:background bg:accentAlt))"
+        "[](bg:foreground fg:accentAlt)"
         "$cmd_duration"
-        "[](bg:none fg:nord4)"
+        "[](bg:none fg:foreground)"
 
         "$line_break"
 
         "$character"
       ];
 
-      continuation_prompt = "[  ](#62708a)";
-      palette = "nord";
-
-      palettes.nord = {
-        nord0 = "#2E3440";
-        nord1 = "#3B4252";
-        nord2 = "#434C5E";
-        nord3 = "#4C566A";
-        nord4 = "#D8DEE9";
-        nord5 = "#E5E9F0";
-        nord6 = "#ECEFF4";
-        nord7 = "#8FBCBB";
-        nord8 = "#88C0D0";
-        nord9 = "#81A1C1";
-        nord10 = "#5E81AC";
-        nord11 = "#BF616A";
-        nord13 = "#EBCB8B";
-        nord14 = "#A2BE8A";
-      };
+      continuation_prompt = "[  ](muted)";
+      palette = "theme";
+      # Starship lowercases style tokens before it looks up palette names.
+      palettes.theme = lib.mapAttrs' (name: value: lib.nameValuePair (lib.toLower name) value) colors.ui;
 
       git_branch = {
         format = "[ $symbol$branch(:$remote_branch) ]($style)";
         symbol = "󰘬 ";
-        style = "fg:nord0 bg:nord8";
+        style = "fg:background bg:accentBright";
       };
 
       git_metrics = {
-        format = "[+$added/-$deleted ](fg:nord0 bg:nord8)";
+        format = "[+$added/-$deleted ](fg:background bg:accentBright)";
         disabled = true;
       };
 
       git_status = {
         format = "[$all_status$ahead_behind]($style)";
-        style = "fg:nord0 bg:nord8";
+        style = "fg:background bg:accentBright";
 
         modified = " \${count} ";
         staged = " \${count} ";
@@ -83,200 +71,200 @@
         disabled = false;
         impure_msg = "";
         symbol = " ";
-        style = "fg:nord0 bg:nord10";
+        style = "fg:background bg:accentStrong";
         format = "[$symbol$state]($style)";
       };
 
       shlvl = {
         disabled = false;
         symbol = "";
-        style = "fg:nord0 bg:nord10";
+        style = "fg:background bg:accentStrong";
         format = "[$symbol$shlvl]($style)";
       };
 
       bun = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       c = {
         symbol = " ";
         format = "[ $symbol($version(-$name))]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       cpp = {
         symbol = " ";
         format = "[ $symbol($version(-$name))]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       cmake = {
         symbol = "󰔷 ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       deno = {
         symbol = "🦕 ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       dotnet = {
         symbol = " ";
         format = "[ $symbol($version)( $tfm)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       elixir = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       erlang = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       gleam = {
         symbol = "⭐ ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       golang = {
         symbol = " ";
         format = "[ $symbol($version)( mod $mod_version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       haskell = {
         symbol = " ";
         format = "[ $symbol($ghc_version)( $snapshot)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       helm = {
         symbol = "⎈ ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       java = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       julia = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       kotlin = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       gradle = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       lua = {
         symbol = "󰢱 ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       python = {
         symbol = "󰌠 ";
         format = "[ $symbol$pyenv_prefix($version)(\\($virtualenv\\))]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       nodejs = {
         symbol = " ";
         format = "[ $symbol($version)( req $engines_version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       php = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       ruby = {
         symbol = " ";
         format = "[ $symbol($version)(@$gemset)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       rust = {
         symbol = " ";
         format = "[ $symbol($numver)(-$toolchain)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       scala = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       swift = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       terraform = {
         symbol = " ";
         format = "[ $symbol$workspace( $version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       typst = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       vagrant = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       zig = {
         symbol = " ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       package = {
         symbol = "󰏗 ";
         format = "[ $symbol($version)]($style)";
-        style = "fg:nord0 bg:nord7";
+        style = "fg:background bg:accentAlt";
       };
 
       hostname = {
         ssh_only = false;
-        style = "fg:nord0 bg:nord10";
+        style = "fg:background bg:accentStrong";
         format = "[$ssh_symbol$hostname ]($style)";
         ssh_symbol = " ";
       };
 
       os = {
-        style = "fg:nord0 bg:nord10";
+        style = "fg:background bg:accentStrong";
         disabled = false;
 
         symbols = {
@@ -332,26 +320,26 @@
       username = {
         show_always = true;
         format = "[$user]($style)";
-        style_user = "fg:nord0 bg:nord10";
+        style_user = "fg:background bg:accentStrong";
       };
 
       directory = {
-        style = "fg:nord0 bg:nord9";
+        style = "fg:background bg:accent";
         read_only = " ";
         format = "[ 󰉋 $path ]($style)[$read_only]($read_only_style)";
-        read_only_style = "fg:nord0 bold bg:nord9";
+        read_only_style = "fg:background bold bg:accent";
       };
 
       sudo = {
         disabled = false;
         symbol = " ";
-        style = "fg:nord0 bg:nord10";
+        style = "fg:background bg:accentStrong";
         format = "[$symbol]($style)";
       };
 
       cmd_duration = {
         format = "[ 󰔚 $duration ]($style)";
-        style = "fg:nord0 bg:nord4";
+        style = "fg:background bg:foreground";
       };
 
       character = {
