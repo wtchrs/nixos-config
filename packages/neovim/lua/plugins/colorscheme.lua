@@ -23,9 +23,14 @@ return {
         -- The tabline draws Bufferline groups over TabLineFill, so its background shows behind them.
         highlights.TabLineFill.bg = colors.none
 
+        highlights.Pmenu.bg = colors.polar_night.origin
+        -- Make quotation marks easier to see.
+        highlights.Quote = { link = "String" }
+
         -- The colorscheme colors Neogit diff text green and red on a neutral background.
         -- Use green and red tints with light text instead.
         -- The tint gets stronger from a line to the cursor line to a changed word.
+        -- codediff also uses these groups.
         local neogit_highlights = {
           NeogitDiffAdd = { fg = colors.snow_storm.origin, bg = "#34463a" },
           NeogitDiffAddHighlight = { fg = colors.snow_storm.origin, bg = "#34463a" },
@@ -37,7 +42,20 @@ return {
           NeogitDiffDeleteInline = { fg = colors.snow_storm.brightest, bg = "#7d454f", bold = true },
         }
 
-        for _, overrides in ipairs({ neogit_highlights }) do
+        -- Match Neo-tree's Git status colors in the Snacks explorer.
+        local snacks_highlights = {
+          SnacksPickerGitStatusAdded = { link = "GitSignsAdd" },
+          SnacksPickerGitStatusModified = { link = "GitSignsChange" },
+          SnacksPickerGitStatusDeleted = { link = "GitSignsDelete" },
+          SnacksPickerGitStatusRenamed = { link = "GitSignsChange" },
+          SnacksPickerGitStatusCopied = { link = "GitSignsChange" },
+          SnacksPickerGitStatusStaged = { link = "GitSignsAdd" },
+          SnacksPickerGitStatusUntracked = { fg = colors.aurora.orange, italic = true },
+          SnacksPickerGitStatusIgnored = { fg = colors.polar_night.light },
+          SnacksPickerGitStatusUnmerged = { fg = colors.aurora.orange, italic = true, bold = true },
+        }
+
+        for _, overrides in ipairs({ neogit_highlights, snacks_highlights }) do
           for group, highlight in pairs(overrides) do
             highlights[group] = highlight
           end

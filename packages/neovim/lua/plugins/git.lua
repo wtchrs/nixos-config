@@ -11,10 +11,11 @@ return {
     },
     opts = {
       highlights = {
-        line_insert = "#40494b",
-        line_delete = "#443b46",
-        char_insert = "#515d57",
-        char_delete = "#5a424d",
+        -- The colorscheme config defines these Neogit groups.
+        line_insert = "NeogitDiffAdd",
+        line_delete = "NeogitDiffDelete",
+        char_insert = "NeogitDiffAddInline",
+        char_delete = "NeogitDiffDeleteInline",
       },
       diff = {
         layout = "side-by-side",
