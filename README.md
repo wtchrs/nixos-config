@@ -25,6 +25,7 @@ Personal Nix flake for NixOS hosts and standalone Home Manager profiles.
 - `overlays/`: local package overlays.
 - `packages/neovim/`: Neovim configuration and package. See [its README](packages/neovim/README.md).
 - `lib/colors.nix`: the hand-written colors exported as `lib.colors`. Configurations reference its role names. Built-in app themes are selected by name in their own modules.
+- `lib/zenwritten.nix`: the Zenwritten palettes exported as `lib.zenwritten`. `darkLifted` raises the dark palette to a brighter luminance level with the same contrast ratios. Zed and VSCode use `darkLifted`.
 - `lib/proton-runtime.nix`: shared Proton runtime helper exported as `lib.proton-runtime`.
 
 ## Shared Modules

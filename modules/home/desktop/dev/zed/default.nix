@@ -75,7 +75,10 @@ in
       "toml"
     ];
 
-    themes.zenwritten = import ./zenwritten.nix;
+    themes.zenwritten = import ./zenwritten.nix {
+      dark = flake.self.lib.zenwritten.darkLifted;
+      inherit (flake.self.lib.zenwritten) light;
+    };
 
     userSettings = {
       # -- Vim

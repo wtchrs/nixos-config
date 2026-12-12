@@ -1,4 +1,4 @@
-_:
+{ lib, ... }:
 
 {
   flake = {
@@ -36,6 +36,7 @@ _:
 
     lib = {
       colors = import ../../lib/colors.nix;
+      zenwritten = import ../../lib/zenwritten.nix { inherit lib; };
       proton-runtime = import ../../lib/proton-runtime.nix;
     };
 
