@@ -73,8 +73,9 @@ in
       "typst"
       "neocmake"
       "toml"
-      "nord"
     ];
+
+    themes.zenwritten = import ./zenwritten.nix;
 
     userSettings = {
       # -- Vim
@@ -94,8 +95,8 @@ in
       # -- Appearance
       theme = {
         mode = "dark";
-        dark = "Nord Dark - No Italics";
-        light = "Nord Light - No Italics";
+        dark = "Zenwritten Dark";
+        light = "Zenwritten Light";
       };
       buffer_font_family = "Sarasa Mono K";
       buffer_font_size = 15;

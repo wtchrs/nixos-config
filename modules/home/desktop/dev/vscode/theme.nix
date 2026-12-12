@@ -1,21 +1,29 @@
 { pkgs, ... }:
 
+let
+  # Zenwritten ships in the zenbones collection, which nixpkgs does not package.
+  zenbones = pkgs.vscode-utils.extensionFromVscodeMarketplace {
+    publisher = "rpbritton";
+    name = "zenbones";
+    version = "0.0.3";
+    hash = "sha256-YwOlDLcooUu79n4rcv832Pa+bBGrYMOKl5cUdEnrOwo=";
+  };
+in
 {
   programs.vscode.profiles.default = {
-    extensions = with pkgs.vscode-extensions; [
-      arcticicestudio.nord-visual-studio-code
-    ];
+    extensions = [ zenbones ];
 
     userSettings = {
       "workbench.experimental.modernUI" = true;
 
-      # -- Nord theme
+      # -- Zenwritten theme
 
-      "workbench.colorTheme" = "Nord";
-      "workbench.preferredDarkColorTheme" = "Nord";
+      "workbench.colorTheme" = "Zenbones Zenwritten Dark";
+      "workbench.preferredDarkColorTheme" = "Zenbones Zenwritten Dark";
+      "workbench.preferredLightColorTheme" = "Zenbones Zenwritten Light";
       "window.autoDetectColorScheme" = false;
 
-      # Keep Nord semantic highlighting.
+      # The theme leaves semantic highlighting off. Semantic tokens fall back to its TextMate colors.
       "editor.semanticHighlighting.enabled" = true;
 
       # Ghostty configuration disables ligatures.
@@ -26,33 +34,6 @@
       "terminal.integrated.fontFamily" = "'Sarasa Mono K', monospace";
       "terminal.integrated.fontSize" = 14;
       "terminal.integrated.stickyScroll.enabled" = false;
-
-      # Match packages/neovim:
-      #   vim.g.nord_italic = false
-      "editor.tokenColorCustomizations" = {
-        "[Nord]" = {
-          comments = {
-            fontStyle = "";
-          };
-
-          textMateRules = [
-            {
-              name = "Disable Nord italics";
-              scope = [
-                "emphasis"
-                "text.html.basic constant.other.inline-data"
-                "text.html.markdown markup.italic"
-                "source.css.scss variable.interpolation"
-                "text.xml string.unquoted.cdata"
-                "text.xml string.unquoted.cdata punctuation.definition.string"
-              ];
-              settings = {
-                fontStyle = "";
-              };
-            }
-          ];
-        };
-      };
     };
   };
 }
