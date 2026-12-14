@@ -1,32 +1,34 @@
-{ pkgs, ... }:
+{ flake, pkgs, ... }:
 
 let
-  nordColors = ''
+  colors = flake.self.lib.colors;
+
+  colorsSection = ''
     [colors]
-    completion-menu.completion.current = 'bg:#88c0d0 #2e3440'
-    completion-menu.completion = 'bg:#3b4252 #d8dee9'
-    completion-menu.meta.completion.current = 'bg:#81a1c1 #2e3440'
-    completion-menu.meta.completion = 'bg:#434c5e #d8dee9'
-    completion-menu.multi-column-meta = 'bg:#4c566a #eceff4'
-    scrollbar.arrow = 'bg:#3b4252'
-    scrollbar = 'bg:#4c566a'
-    selected = '#eceff4 bg:#5e81ac'
-    search = '#2e3440 bg:#ebcb8b'
-    search.current = '#2e3440 bg:#a3be8c'
-    bottom-toolbar = 'bg:#3b4252 #d8dee9'
-    bottom-toolbar.off = 'bg:#3b4252 #4c566a'
-    bottom-toolbar.on = 'bg:#3b4252 #eceff4'
-    search-toolbar = 'noinherit bold #ebcb8b'
-    search-toolbar.text = 'nobold #d8dee9'
-    system-toolbar = 'noinherit bold #88c0d0'
-    arg-toolbar = 'noinherit bold #b48ead'
-    arg-toolbar.text = 'nobold #d8dee9'
-    bottom-toolbar.transaction.valid = 'bg:#3b4252 #a3be8c bold'
-    bottom-toolbar.transaction.failed = 'bg:#3b4252 #bf616a bold'
-    output.header = '#88c0d0 bold'
-    output.odd-row = '#d8dee9'
-    output.even-row = '#d8dee9'
-    output.null = '#4c566a'
+    completion-menu.completion.current = 'bg:${colors.ui.accentBright} ${colors.ui.background}'
+    completion-menu.completion = 'bg:${colors.ui.surface} ${colors.ui.foreground}'
+    completion-menu.meta.completion.current = 'bg:${colors.ui.accent} ${colors.ui.background}'
+    completion-menu.meta.completion = 'bg:${colors.ui.surfaceAlt} ${colors.ui.foreground}'
+    completion-menu.multi-column-meta = 'bg:${colors.ui.faint} ${colors.ui.foregroundBright}'
+    scrollbar.arrow = 'bg:${colors.ui.surface}'
+    scrollbar = 'bg:${colors.ui.faint}'
+    selected = '${colors.ui.foregroundBright} bg:${colors.ui.accentStrong}'
+    search = '${colors.ui.background} bg:${colors.terminal.yellow}'
+    search.current = '${colors.ui.background} bg:${colors.terminal.green}'
+    bottom-toolbar = 'bg:${colors.ui.surface} ${colors.ui.foreground}'
+    bottom-toolbar.off = 'bg:${colors.ui.surface} ${colors.ui.faint}'
+    bottom-toolbar.on = 'bg:${colors.ui.surface} ${colors.ui.foregroundBright}'
+    search-toolbar = 'noinherit bold ${colors.terminal.yellow}'
+    search-toolbar.text = 'nobold ${colors.ui.foreground}'
+    system-toolbar = 'noinherit bold ${colors.ui.accentBright}'
+    arg-toolbar = 'noinherit bold ${colors.terminal.magenta}'
+    arg-toolbar.text = 'nobold ${colors.ui.foreground}'
+    bottom-toolbar.transaction.valid = 'bg:${colors.ui.surface} ${colors.terminal.green} bold'
+    bottom-toolbar.transaction.failed = 'bg:${colors.ui.surface} ${colors.terminal.red} bold'
+    output.header = '${colors.ui.accentBright} bold'
+    output.odd-row = '${colors.ui.foreground}'
+    output.even-row = '${colors.ui.foreground}'
+    output.null = '${colors.ui.faint}'
   '';
 in
 {
@@ -48,7 +50,7 @@ in
     enable_pager = False
     syntax_style = nord
 
-    ${nordColors}
+    ${colorsSection}
   '';
 
   home.file.".myclirc".text = ''
@@ -64,7 +66,7 @@ in
     enable_pager = False
     syntax_style = nord
 
-    ${nordColors}
+    ${colorsSection}
 
     [connection]
     default_character_set = utf8mb4

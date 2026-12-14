@@ -19,3 +19,14 @@ vim.lsp.config("nixd", {
     },
   },
 })
+
+-- Give lua_ls the nord.nvim types that the Neovim package's colorscheme config annotates.
+vim.lsp.config("lua_ls", {
+  settings = {
+    Lua = {
+      workspace = {
+        library = { LazyVim.get_plugin_path("nord.nvim", "lua") },
+      },
+    },
+  },
+})

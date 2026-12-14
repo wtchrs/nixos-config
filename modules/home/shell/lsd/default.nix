@@ -1,5 +1,8 @@
-_:
+{ flake, ... }:
 
+let
+  colors = flake.self.lib.colors;
+in
 {
   imports = [ ./shell-integration.nix ];
 
@@ -13,80 +16,54 @@ _:
       color.when = "auto";
     };
 
+    # Based on `lsd-nord-theme` by mstill3
+    # Source: https://github.com/mstill3/lsd-nord-theme
+    # lsd accepts hex colors and prints them as truecolor.
     colors = {
-      # Based on `lsd-nord-theme` by mstill3
-      # Source: https://github.com/mstill3/lsd-nord-theme
-      #
-      # Nord
-      #  name   | category    | id                | truecolor | xterm 256 color
-      # -------------------------------------------------------------------------
-      #  Nord0  | Polar Night | nord-black        | #1C1C1C   | 235
-      #  Nord1  | Polar Night | nord-darker-gray  | #262626   | 236
-      #  Nord2  | Polar Night | nord-dark-gray    | #303030   | 237
-      #  Nord3  | Polar Night | nord-gray         | #444444   | 238
-      #  Nord4  | Snow Storm  | nord-light-gray   | #D7D7D7   | 188
-      #  Nord5  | Snow Storm  | nord-lighter-gray | #EEEEEE   | 255
-      #  Nord6  | Snow Storm  | nord-white        | #FFFFFF   | 15
-      #  Nord7  | Frost       | nord-frost-green  | #87AFAF   | 152
-      #  Nord8  | Frost       | nord-arctic-blue  | #87CEFA   | 110
-      #  Nord9  | Frost       | nord-frost-blue   | #5F87AF   | 109
-      #  Nord10 | Frost       | nord-frost-gray   | #5F5F87   | 67
-      #  Nord11 | Aurora      | nord-red          | #AF5F5F   | 167
-      #  Nord12 | Aurora      | nord-orange       | #D7875F   | 173
-      #  Nord13 | Aurora      | nord-yellow       | #FFD787   | 222
-      #  Nord14 | Aurora      | nord-aurora-green | #AFD7AF   | 151
-      #  Nord15 | Aurora      | nord-purple       | #D7AFD7   | 182
-      #
-      # Custom
-      #  id             | truecolor | xterm 256 color
-      # -----------------------------------------------
-      #  alt-light-gray | #AFAFD7   | 146
-      #  alt-gray       | #8787AF   | 103
-      #  alt-dark-gray  | #5F5F87   | 60
-
-      user = 182; # nord-purple
-      group = 110; # nord-arctic-blue
+      user = colors.terminal.magenta;
+      group = colors.ui.accentBright;
       permission = {
-        read = 222; # nord-yellow
-        write = 173; # nord-orange
-        exec = 167; # nord-red
-        exec-sticky = 151; # nord-aurora-green
-        no-access = 103; # alt-gray
-        octal = 110; # nord-arctic-blue
-        acl = 109; # nord-frost-blue
-        context = 188; # nord-light-gray
+        read = colors.terminal.yellow;
+        write = colors.ui.accentWarm;
+        exec = colors.terminal.red;
+        exec-sticky = colors.terminal.green;
+        no-access = colors.ui.muted;
+        octal = colors.ui.accentBright;
+        acl = colors.ui.accent;
+        context = colors.ui.foreground;
       };
+      # Newer files get brighter dates.
       date = {
-        hour-old = 146; # alt-light-gray
-        day-old = 103; # alt-gray
-        older = 60; # alt-dark-gray
+        hour-old = colors.ui.foreground;
+        day-old = colors.ui.muted;
+        older = colors.ui.faint;
       };
       size = {
-        none = 238; # nord-gray
-        small = 151; # nord-aurora-green
-        medium = 109; # nord-frost-blue
-        large = 167; # nord-red
+        none = colors.ui.faint;
+        small = colors.terminal.green;
+        medium = colors.ui.accent;
+        large = colors.terminal.red;
       };
       inode = {
-        valid = 188; # nord-light-gray
-        invalid = 167; # nord-red
+        valid = colors.ui.foreground;
+        invalid = colors.terminal.red;
       };
       links = {
-        valid = 110; # nord-arctic-blue
-        invalid = 167; # nord-red
+        valid = colors.ui.accentBright;
+        invalid = colors.terminal.red;
       };
-      tree-edge = 152; # nord-frost-green
+      tree-edge = colors.ui.accentAlt;
       git-status = {
-        default = 238; # nord-gray
-        unmodified = 238; # nord-gray
-        ignored = 238; # nord-gray
-        new-in-index = 152; # nord-frost-green
-        new-in-workdir = 109; # nord-frost-blue
-        typechange = 151; # nord-aurora-green
-        deleted = 167; # nord-red
-        renamed = 109; # nord-frost-blue
-        modified = 110; # nord-arctic-blue
-        conflicted = 167; # nord-red
+        default = colors.ui.faint;
+        unmodified = colors.ui.faint;
+        ignored = colors.ui.faint;
+        new-in-index = colors.ui.accentAlt;
+        new-in-workdir = colors.ui.accent;
+        typechange = colors.terminal.green;
+        deleted = colors.terminal.red;
+        renamed = colors.ui.accent;
+        modified = colors.ui.accentBright;
+        conflicted = colors.terminal.red;
       };
     };
 

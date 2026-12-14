@@ -43,11 +43,11 @@ plugins {
 
     zjstatus location="file:@zjstatus@" {
         // Match tmux-dotbar while keeping Zellij's tab names and keybindings.
-        color_fg "#d8dee9"
-        color_dim "#616e88"
-        color_session "#8fbcbb"
-        color_prefix "#81a1c1"
-        color_dark "#2e3440"
+        color_fg "@foreground@"
+        color_dim "@muted@"
+        color_session "@accentAlt@"
+        color_prefix "@accent@"
+        color_dark "@background@"
 
         // Disable autowrap in the plugin pane: keep the first line and clip its tail.
         format_left "\u{1b}[?7l {mode} {command_host}#[fg=$session]:{session} {tabs} "

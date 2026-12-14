@@ -120,6 +120,7 @@ in
     self.homeModules.programs-win-run
     self.homeModules.graphics-desktop-nvidia
     self.homeModules.graphics-develop-vscode
+    self.homeModules.graphics-develop-zed
     self.homeModules.development-database-tools
     self.homeModules.identity-git-gpg
     (_: { home.stateVersion = "26.05"; })

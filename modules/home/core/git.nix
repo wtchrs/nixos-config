@@ -1,5 +1,12 @@
-{ config, pkgs, ... }:
+{
+  config,
+  flake,
+  pkgs,
+  ...
+}:
 let
+  colors = flake.self.lib.colors;
+
   # Take the themes from the delta source so they match the installed version.
   deltaThemes = config.programs.delta.package.src;
 in
@@ -30,7 +37,7 @@ in
       options = {
         features = "arctic-fox";
         width = 10;
-        hunk-header-decoration-style = "#5E81AC ul ol";
+        hunk-header-decoration-style = "${colors.ui.accentStrong} ul ol";
       };
     };
   };

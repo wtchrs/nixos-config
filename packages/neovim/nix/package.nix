@@ -150,5 +150,8 @@ pkgs.symlinkJoin {
       --suffix PATH : ${lib.makeBinPath developmentTools}
   '';
 
+  # Other editors (for example, Zed) reuse the same language servers and tools.
+  passthru = { inherit developmentTools; };
+
   meta.mainProgram = "nvim";
 }

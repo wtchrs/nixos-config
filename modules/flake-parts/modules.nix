@@ -1,4 +1,4 @@
-_:
+{ lib, ... }:
 
 {
   flake = {
@@ -29,11 +29,16 @@ _:
       programs-neru = import ../home/programs/neru.nix;
       programs-win-run = import ../home/programs/win-run;
       graphics-develop-vscode = import ../home/desktop/dev/vscode;
+      graphics-develop-zed = import ../home/desktop/dev/zed;
 
       identity-git-gpg = import ../home/identity/git-gpg.nix;
     };
 
-    lib.proton-runtime = import ../../lib/proton-runtime.nix;
+    lib = {
+      colors = import ../../lib/colors.nix;
+      zenwritten = import ../../lib/zenwritten.nix { inherit lib; };
+      proton-runtime = import ../../lib/proton-runtime.nix;
+    };
 
     overlays = {
       catnap = import ../../overlays/catnap;
