@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, ... }:
 
 {
   nix = {
@@ -28,12 +28,7 @@
   time.timeZone = lib.mkDefault "Asia/Seoul";
   i18n.defaultLocale = "en_US.UTF-8";
 
-  console = {
-    packages = [ pkgs.terminus_font ];
-    font = "ter-v20b";
-    earlySetup = true;
-    useXkbConfig = true;
-  };
+  console.useXkbConfig = true;
 
   services.xserver = {
     xkb = {
