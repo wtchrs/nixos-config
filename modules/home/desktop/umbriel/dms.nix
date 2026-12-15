@@ -50,8 +50,6 @@ in
 
     # Shell binds. Mod+Alt marks shell state toggles, as in the niri session.
     keybinds = {
-      # Tap Mod alone to open the launcher; Mod+Space keeps the niri bind.
-      "Mod" = ipc "spotlight toggle";
       "Mod+Space" = {
         action = ipc "spotlight toggle";
         repeat = false;
