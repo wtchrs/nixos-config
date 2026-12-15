@@ -20,7 +20,7 @@ in
 {
   imports = [
     ./keybinds.nix
-    ./noctalia.nix
+    ./dms.nix
   ];
 
   # Home Manager has no Umbriel module. This option has the shape of the upstream
