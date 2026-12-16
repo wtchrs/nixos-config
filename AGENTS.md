@@ -31,6 +31,16 @@ For example, evaluate the notebook system derivation:
 nix eval --raw 'path:.#nixosConfigurations.notebook.config.system.build.toplevel.drvPath'
 ```
 
+## Nix Evaluation
+
+Do not use import from derivation (IFD).
+IFD reads a derivation output during evaluation, so Nix must build the derivation first.
+The CI runs `nix flake check --no-build`, which cannot build derivations, so IFD makes the CI fail.
+
+- Do not read a derivation output with `builtins.readFile`, `builtins.fromJSON`, `import`, or similar functions.
+- Transform derivation outputs in a build step, such as `postInstall` or `runCommand`.
+- Store source data in the repository when evaluation must read it.
+
 ## Configuration Activation
 
 Do not run commands that activate NixOS or Home Manager configurations.
