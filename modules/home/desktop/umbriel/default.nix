@@ -134,6 +134,34 @@ in
           radius = 3;
           noise = 0.02;
           saturation = 1.7;
+          # niri's blur has no brightness or contrast stage, so keep both neutral.
+          brightness = 1.0;
+          contrast = 1.0;
+        };
+      };
+
+      # These values match the niri animations, which use slowdown = 1.5. Umbriel has
+      # no global slowdown, so durations are 1.5 times longer, and spring stiffness
+      # is divided by 1.5², which stretches a spring's timing by 1.5.
+      animation = {
+        windows_in = {
+          curve = "easeoutexpo";
+          duration_ms = 225;
+        };
+        windows_out = {
+          curve = "easeoutquad";
+          duration_ms = 225;
+        };
+        # Umbriel moves windows to scroll the strip, so windows_move also covers niri's
+        # horizontal-view-movement. Tiled geometry never overshoots: Umbriel turns an
+        # overshooting curve into forward-only travel, so the spring's turnaround becomes
+        # a stall mid-motion. A critically damped spring keeps niri's pacing without one.
+        windows_move.curve = "spring:1,356";
+        windows_resize.curve = "spring:1,356";
+        workspaces.curve = "spring:0.8,356";
+        overview = {
+          curve = "spring:1,356";
+          workspace_curve = "spring:0.8,356";
         };
       };
 
@@ -148,6 +176,11 @@ in
       window_rule = [
         # The optimized blur samples the cached wallpaper, so opaque windows cost nothing extra.
         { blur = true; }
+        # Blur the windows behind Ghostty too, as niri does with xray = false.
+        {
+          match.app_id = "^com\\.mitchellh\\.ghostty$";
+          blur_optimized = false;
+        }
         {
           match.title = "^(Picture-in-Picture|Picture in picture)$";
           default_floating = true;
