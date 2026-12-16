@@ -119,6 +119,10 @@ in
 
       appearance = {
         prefer_no_csd = true;
+        # A fullscreen window with transparent content, such as Ghostty, shows the blurred
+        # desktop behind it. A fullscreen window whose opaque region covers it still hides
+        # the desktop, skips blur, and keeps direct scanout.
+        opaque_fullscreen = false;
         border_width = 2;
         corner_radius = 4;
 
