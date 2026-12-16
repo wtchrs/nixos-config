@@ -6,7 +6,7 @@
 }:
 
 let
-  inherit (flake.self.lib.zenwritten) lift;
+  inherit (flake.self.lib.zenwritten) liftedChannels;
 
   # Zenwritten ships in the zenbones collection, which nixpkgs does not package.
   zenbonesUpstream = pkgs.vscode-utils.extensionFromVscodeMarketplace {
@@ -18,31 +18,29 @@ let
 
   darkThemePath = "share/vscode/extensions/${zenbonesUpstream.vscodeExtUniqueId}/themes/zenwritten_dark_default.json";
 
-  liftHexStrings =
-    value:
-    if builtins.isAttrs value then
-      lib.mapAttrs (_: liftHexStrings) value
-    else if builtins.isList value then
-      map liftHexStrings value
-    else if
-      builtins.isString value && builtins.match "#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?" value != null
-    then
-      lift value
-    else
-      value;
-
-  # Reading the upstream theme needs the extension at evaluation time.
-  upstreamDarkTheme = builtins.fromJSON (builtins.readFile "${zenbonesUpstream}/${darkThemePath}");
-  liftedDarkTheme = pkgs.writeText "zenwritten_dark_default.json" (
-    builtins.toJSON (liftHexStrings upstreamDarkTheme)
-  );
+  # Replaces each RGB channel of every "#RRGGBB" or "#RRGGBBAA" string and keeps the alpha suffix.
+  liftHexStrings = ''
+    walk(
+      if type == "string" and test("^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$") then
+        "#" + ([.[1:3], .[3:5], .[5:7]] | map($channels[ascii_upcase]) | join("")) + .[7:]
+      else
+        .
+      end
+    )
+  '';
 
   # Zenwritten Dark uses the lifted colors of lib/zenwritten.nix, as in Zed.
-  zenbones = zenbonesUpstream.overrideAttrs {
+  # The build step rewrites the theme, so evaluation does not need to read it.
+  zenbones = zenbonesUpstream.overrideAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.jq ];
+
     postInstall = ''
-      cp ${liftedDarkTheme} "$out/${darkThemePath}"
+      themeFile="$out/${darkThemePath}"
+      jq --argjson channels ${lib.escapeShellArg (builtins.toJSON liftedChannels)} \
+        ${lib.escapeShellArg liftHexStrings} "$themeFile" > lifted-theme.json
+      mv lifted-theme.json "$themeFile"
     '';
-  };
+  });
 in
 {
   programs.vscode.profiles.default = {

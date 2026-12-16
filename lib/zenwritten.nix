@@ -22,26 +22,30 @@ let
   toLinear = c: if c <= 0.04045 then c / 12.92 else nthRoot 5 (intPow ((c + 0.055) / 1.055) 12);
   fromLinear = l: if l <= 0.0031308 then l * 12.92 else 1.055 * nthRoot 12 (intPow l 5) - 0.055;
 
-  # Raises the luminance of "#RRGGBB" or "#RRGGBBAA" and keeps the alpha suffix.
+  byteHex = byte: lib.fixedWidthString 2 "0" (lib.toHexString byte);
+
+  # Raises the luminance of one sRGB channel, given and returned as two hex digits.
   # WCAG contrast ratios compare (luminance + 0.05). The same affine map on each linear channel
   # scales that sum by liftFactor, so the ratio between any two lifted colors stays the same.
   # Channels above 1 are clipped, which shifts the brightest accents slightly.
+  liftChannel =
+    channelHex:
+    let
+      srgb = lib.fromHexString channelHex / 255.0;
+      linear = lib.min 1.0 (liftFactor * (toLinear srgb + 0.05) - 0.05);
+      byte = builtins.floor (fromLinear linear * 255 + 0.5);
+    in
+    byteHex byte;
+
+  # Raises the luminance of "#RRGGBB" or "#RRGGBBAA" and keeps the alpha suffix.
   lift =
     hex:
     let
-      liftChannel =
-        index:
-        let
-          srgb = lib.fromHexString (builtins.substring (1 + 2 * index) 2 hex) / 255.0;
-          linear = lib.min 1.0 (liftFactor * (toLinear srgb + 0.05) - 0.05);
-          byte = builtins.floor (fromLinear linear * 255 + 0.5);
-        in
-        lib.fixedWidthString 2 "0" (lib.toHexString byte);
-
+      channelHex = index: builtins.substring (1 + 2 * index) 2 hex;
       alpha = builtins.substring 7 2 hex;
     in
     "#"
-    + lib.concatMapStrings liftChannel [
+    + lib.concatMapStrings (index: liftChannel (channelHex index)) [
       0
       1
       2
@@ -182,7 +186,10 @@ in
 {
   inherit dark light;
 
-  # Themes that ship their own Zenwritten Dark colors use `lift` to match `darkLifted`.
-  inherit lift;
   darkLifted = lib.mapAttrsRecursive (_: lift) dark;
+
+  # Maps each uppercase two-digit hex channel value to its lifted value.
+  # Themes that ship their own Zenwritten Dark colors apply this table in a build step to match
+  # `darkLifted`. The table lets them do so without reading the theme at evaluation time.
+  liftedChannels = lib.genAttrs (map byteHex (lib.range 0 255)) liftChannel;
 }
