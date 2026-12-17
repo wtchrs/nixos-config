@@ -138,6 +138,13 @@ in
       # message style
       set -g message-style "bg=${colors.ui.surface},fg=${colors.ui.foregroundBright},fill=${colors.ui.surface}"
 
+      # copy mode style
+      # mode-style also colors the copy mode position indicator.
+      set -g mode-style "bg=${colors.ui.accent},fg=${colors.ui.background}"
+      set -g copy-mode-selection-style "bg=${colors.ui.surfaceAlt},fg=${colors.ui.foregroundBright}"
+      set -g copy-mode-match-style "bg=${colors.ui.faint},fg=${colors.ui.foregroundBright}"
+      set -g copy-mode-current-match-style "bg=${colors.ui.accentWarm},fg=${colors.ui.background}"
+
       # pane border setting
       set -g pane-border-status bottom
       set -g pane-border-format ""
