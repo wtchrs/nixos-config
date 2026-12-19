@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ flake, pkgs, ... }:
 
 {
   i18n = {
@@ -17,6 +17,11 @@
           fcitx5-hangul
           fcitx5-mozc
 
+          # auto-conversion
+          # Prism Type starts with every feature off. Turn on auto-conversion
+          # once in `prism-type-gui`; its settings live in ~/.config/prism-type.
+          flake.inputs.prism-type.packages.${pkgs.stdenv.hostPlatform.system}.default
+
           # theme and config
           fcitx5-nord
           qt6Packages.fcitx5-configtool
@@ -31,12 +36,12 @@
           };
 
           inputMethod = {
-            GroupOrder."0" = "KO";
-            GroupOrder."1" = "JA";
+            GroupOrder."0" = "AUTO";
+            GroupOrder."1" = "EN-ONLY";
 
-            # Korean group: Eng, Hangul
+            # Auto-conversion group: Eng, Hangul, Mozc
             "Groups/0" = {
-              Name = "KO";
+              Name = "AUTO";
               "Default Layout" = "us";
               DefaultIM = "hangul";
             };
@@ -45,18 +50,18 @@
               Name = "hangul";
               Layout = "us";
             };
-
-            # Japanese group: Eng, Mozc
-            "Groups/1" = {
-              Name = "JA";
-              "Default Layout" = "us";
-              DefaultIM = "mozc";
-            };
-            "Groups/1/Items/0".Name = "keyboard-us";
-            "Groups/1/Items/1" = {
+            "Groups/0/Items/2" = {
               Name = "mozc";
               Layout = "us";
             };
+
+            # English-only group
+            "Groups/1" = {
+              Name = "EN-ONLY";
+              "Default Layout" = "us";
+              DefaultIM = "keyboard-us";
+            };
+            "Groups/1/Items/0".Name = "keyboard-us";
           };
 
           globalOptions = {
@@ -66,20 +71,18 @@
 
             Hotkey = {
               EnumerateWithTriggerKeys = "False";
-              EnumerateSkipFirst = "False";
+              EnumerateSkipFirst = "True";
               ModifierOnlyKeyTimeout = "250";
             };
 
-            "Hotkey/TriggerKeys" = {
-              # RAlt -> Hangul
-              "0" = "Hangul";
-            };
+            # RAlt -> toggle English and the last language
+            "Hotkey/TriggerKeys"."0" = "Hangul";
 
-            # Switch between KO and JA groups
-            "Hotkey/EnumerateGroupForwardKeys" = {
-              # RCtrl -> Hangul_Hanja
-              "0" = "Hangul_Hanja";
-            };
+            # RCtrl -> hangul <-> mozc
+            "Hotkey/EnumerateForwardKeys"."0" = "Hangul_Hanja";
+
+            # Shift+RCtrl -> AUTO <-> EN-ONLY
+            "Hotkey/EnumerateGroupForwardKeys"."0" = "Shift+Hangul_Hanja";
           };
         };
       };
