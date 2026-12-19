@@ -76,6 +76,10 @@ in
     firewall.allowedUDPPorts = [ ];
   };
 
+  # The pending wait-online job holds back the Type=idle greeter for up to 5 seconds.
+  # Units that want network-online.target (tailscaled, docker) follow network changes later.
+  systemd.services.NetworkManager-wait-online.enable = false;
+
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
