@@ -1,5 +1,3 @@
-{ ... }:
-
 {
   wayland.windowManager.niri.settings.binds = {
     # Shows a list of important hotkeys.
