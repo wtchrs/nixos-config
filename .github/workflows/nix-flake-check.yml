@@ -16,8 +16,7 @@ jobs:
   build-checks:
     runs-on: ubuntu-latest
     steps:
-      # The checks need about 11 GiB of store paths: the Neovim closure is 7.7 GiB
-      # and the win-run closure with the Proton runtime is 3.1 GiB.
+      # The checks need about 8 GiB of store paths: the Neovim closure is 7.7 GiB.
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
       - uses: actions/checkout@v7

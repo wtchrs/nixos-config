@@ -12,7 +12,6 @@ Personal Nix flake for NixOS hosts and standalone Home Manager profiles.
 - `packages.<system>.neovim`: the configured Neovim; run it with `nix run github:wtchrs/nixos-config#neovim`
 - `packages.<system>.zsh-startup`: measures interactive zsh startup and compares saved reports; run `nix run .#zsh-startup -- --help`
 - `packages.<system>.tms`: the tmux session selector bound to `prefix s`
-- `packages.x86_64-linux.win-run`: the Windows program launcher used by `homeModules.programs-win-run`
 
 ## Layout
 
@@ -65,12 +64,6 @@ nix fmt
 `nix fmt` runs treefmt with nixfmt, stylua, gofmt, and shfmt.
 The formatter configuration is in `modules/flake-parts/checks.nix`.
 `nix flake check` also runs `checks.<system>.treefmt`, which fails when a file is not formatted.
-
-## Windows Programs
-
-Both notebook Home Manager profiles import the independent `homeModules.programs-win-run` module. Default EXE/MSI associations are user settings; the module does not manage `mimeapps.list`. The Go launcher supports `open`, `launch`, and a manually started `watch`; no watcher service or prefix migration is installed. Existing prefixes are left untouched by activation.
-
-See [win-run setup, commands, environment, and checks](modules/home/programs/win-run/README.md). The shared runtime is exported as `lib.proton-runtime` for both Steam and win-run.
 
 ## Adding Configurations
 

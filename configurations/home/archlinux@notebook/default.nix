@@ -14,7 +14,6 @@ in
     self.homeModules.documents
     self.homeModules.graphics-desktop
     self.homeModules.programs-neru
-    self.homeModules.programs-win-run
     self.homeModules.graphics-desktop-nvidia
     self.homeModules.graphics-develop-vscode
     self.homeModules.graphics-develop-zed

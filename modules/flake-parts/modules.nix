@@ -27,7 +27,6 @@
       graphics-desktop = import ../home/desktop;
       graphics-desktop-nvidia = import ../home/desktop/nvidia.nix;
       programs-neru = import ../home/programs/neru.nix;
-      programs-win-run = import ../home/programs/win-run;
       graphics-develop-vscode = import ../home/desktop/dev/vscode;
       graphics-develop-zed = import ../home/desktop/dev/zed;
 

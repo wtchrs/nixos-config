@@ -74,9 +74,6 @@ in
           statix = statixCheck;
           zsh-startup = self'.packages.zsh-startup;
           tms = self'.packages.tms;
-        }
-        // lib.optionalAttrs (system == "x86_64-linux") {
-          win-run = self'.packages.win-run;
         };
     };
 }
