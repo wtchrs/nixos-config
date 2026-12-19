@@ -149,7 +149,6 @@ in
         repeatRate = 25;
         repeatDelay = 250;
         keybind = [
-          (execute "Hangul" "fcitx5-remote -t")
           (execute "W-Return" "ghostty")
           (execute "W-space" "dms ipc call spotlight toggle")
           (execute "W-v" "dms ipc call clipboard toggle")

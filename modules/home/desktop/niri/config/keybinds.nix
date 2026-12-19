@@ -1,18 +1,9 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   wayland.windowManager.niri.settings.binds = {
     # Shows a list of important hotkeys.
     "Mod+Shift+Slash".show-hotkey-overlay = { };
-
-    # Wine/XWayland apps may consume the Hangul keysym before Fcitx sees it.
-    "Hangul" = {
-      _props.repeat = false;
-      spawn = [
-        "${pkgs.fcitx5}/bin/fcitx5-remote"
-        "-t"
-      ];
-    };
 
     "Mod+Return" = {
       _props.hotkey-overlay-title = "Open a Terminal: ghostty";

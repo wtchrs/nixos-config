@@ -33,12 +33,6 @@ in
   programs.umbriel.settings.keybinds = workspaceBinds // {
     "Mod+Shift+Slash" = "cheatsheet-toggle";
 
-    # Wine/XWayland apps may consume the Hangul keysym before Fcitx sees it.
-    "Hangul" = {
-      action = "spawn ${pkgs.fcitx5}/bin/fcitx5-remote -t";
-      repeat = false;
-    };
-
     "Mod+Return" = {
       action = "spawn ghostty";
       repeat = false;
