@@ -12,7 +12,6 @@
     ./umbriel
     ./desktopShell.nix
     ./ghostty.nix
-    ./obsidian.nix
 
     ./misc/fonts.nix
     ./misc/input.nix
@@ -91,6 +90,7 @@
 
   programs = {
     vesktop.enable = true;
+    obsidian.enable = true;
   };
 
   xdg.terminal-exec = {
