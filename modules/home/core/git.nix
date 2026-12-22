@@ -30,6 +30,8 @@ in
       };
     };
 
+    gh.enable = true;
+
     delta = {
       enable = true;
       enableGitIntegration = true;
