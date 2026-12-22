@@ -28,4 +28,8 @@
       };
     };
   };
+
+  # Neru does not support Umbriel and exits at startup, so the restart loop never ends.
+  # Umbriel publishes XDG_CURRENT_DESKTOP to the user manager before graphical-session.target.
+  systemd.user.services.neru.Unit.ConditionEnvironment = "!XDG_CURRENT_DESKTOP=umbriel";
 }

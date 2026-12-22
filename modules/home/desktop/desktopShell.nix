@@ -102,8 +102,21 @@ in
     enable = true;
     systemd.enable = true;
 
-    # Use the nixpkgs build: it has a binary cache and matches the nixpkgs dux-greeter version.
-    package = pkgs.dux-shell;
+    # Use the nixpkgs build: it matches the nixpkgs dux-greeter version.
+    # Umbriel 1.1 reads a bare workspace-switch argument as a workspace name and
+    # requires --index with --output, so the workspace switcher passes --index.
+    # The patch rebuilds DMS locally because the binary cache lacks this build.
+    package = pkgs.dux-shell.overrideAttrs (old: {
+      # The upstream preBuild embeds ../quickshell with make sync-shell, so patch it first.
+      preBuild = ''
+        chmod -R u+w ../quickshell
+        substituteInPlace ../quickshell/Services/CompositorService.qml \
+          --replace-fail \
+            'UmbrielService.action("workspace-switch", String(record.idx),' \
+            'UmbrielService.action("workspace-switch", "--index", String(record.idx),'
+      ''
+      + old.preBuild;
+    });
 
     # Plugin settings make plugin_settings.json a read-only store link, so the settings GUI cannot save changes.
     # The attribute name is the settings key, so it must match the manifest id.
