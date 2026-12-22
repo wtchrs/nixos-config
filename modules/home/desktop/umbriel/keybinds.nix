@@ -22,9 +22,10 @@ let
       let
         key = toString index;
       in
+      # A bare argument names a workspace; --index selects it by position.
       [
-        (lib.nameValuePair "Mod+${key}" "workspace-switch ${key}")
-        (lib.nameValuePair "Mod+Ctrl+${key}" "column-move-to-workspace ${key}")
+        (lib.nameValuePair "Mod+${key}" "workspace-switch --index ${key}")
+        (lib.nameValuePair "Mod+Ctrl+${key}" "column-move-to-workspace --index ${key}")
       ]
     ) (lib.range 1 9)
   );
