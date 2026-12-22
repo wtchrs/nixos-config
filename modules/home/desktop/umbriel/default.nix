@@ -181,9 +181,12 @@ in
         # The optimized blur samples the cached wallpaper, so opaque windows cost nothing extra.
         { blur = true; }
         # Blur the windows behind Ghostty too, as niri does with xray = false.
+        # Ghostty, a GTK 4 app, sends an empty background-effect region, which
+        # turns blur off under a rule unless Umbriel ignores client requests.
         {
           match.app_id = "^com\\.mitchellh\\.ghostty$";
           blur_optimized = false;
+          blur_client_requests = false;
         }
         {
           match.title = "^(Picture-in-Picture|Picture in picture)$";
