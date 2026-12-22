@@ -193,17 +193,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1797666632,
-        "narHash": "sha256-YmWH7Hz+O84fjF6UuF7MYOhifHovUnYLpI9RW8xeUTE=",
+        "lastModified": 1797771450,
+        "narHash": "sha256-3WhSmEERBr7XWoP04s0jeJkPmSjgNqS9auhicxPM6U0=",
         "owner": "lovebycoma",
         "repo": "prism-type",
-        "rev": "4eeb7ffd1a5fca57c009dac12efd5cf01977b872",
+        "rev": "39dde3eab18fb8618f83c7044368ac814acf2a9e",
         "type": "github"
       },
       "original": {
         "owner": "lovebycoma",
         "repo": "prism-type",
-        "rev": "4eeb7ffd1a5fca57c009dac12efd5cf01977b872",
+        "rev": "39dde3eab18fb8618f83c7044368ac814acf2a9e",
         "type": "github"
       }
     },

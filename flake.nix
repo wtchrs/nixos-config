@@ -42,7 +42,7 @@
     };
 
     prism-type = {
-      url = "github:lovebycoma/prism-type/4eeb7ffd1a5fca57c009dac12efd5cf01977b872";
+      url = "github:lovebycoma/prism-type/39dde3eab18fb8618f83c7044368ac814acf2a9e";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
