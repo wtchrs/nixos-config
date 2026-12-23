@@ -18,6 +18,7 @@ in
     self.homeModules.graphics-develop-vscode
     self.homeModules.graphics-develop-zed
     self.homeModules.development-database-tools
+    self.homeModules.programs-rex
     self.homeModules.identity-git-gpg
   ];
 

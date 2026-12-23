@@ -11,6 +11,7 @@ in
     self.homeModules.editors
     self.homeModules.development
     self.homeModules.documents
+    self.homeModules.programs-rex
     self.homeModules.identity-git-gpg
   ];
 

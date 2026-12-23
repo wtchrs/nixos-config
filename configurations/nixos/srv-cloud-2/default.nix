@@ -82,6 +82,7 @@ in
     self.homeModules.development
     self.homeModules.documents
     self.homeModules.nixos
+    self.homeModules.programs-rex
     self.homeModules.identity-git-gpg
     (_: { home.stateVersion = "26.05"; })
   ];

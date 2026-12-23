@@ -74,6 +74,9 @@
 
         # CLI music player
         cliamp
+
+        # Rex-compatible client
+        flake.inputs.rex-rune.packages.${stdenv.hostPlatform.system}.default
       ]
       ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform spotify) spotify;
 
