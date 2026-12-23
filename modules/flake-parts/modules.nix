@@ -30,7 +30,7 @@
       graphics-develop-zed = import ../home/desktop/dev/zed;
 
       programs-neru = import ../home/programs/neru.nix;
-      programs-rex = import ../home/programs/rex.nix;
+      programs-rex = import ../home/programs/rex;
 
       identity-git-gpg = import ../home/identity/git-gpg.nix;
     };
