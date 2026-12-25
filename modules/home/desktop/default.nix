@@ -12,6 +12,7 @@
     ./umbriel
     ./desktopShell.nix
     ./ghostty.nix
+    ./rex-rune.nix
 
     ./misc/fonts.nix
     ./misc/input.nix
@@ -74,9 +75,6 @@
 
         # CLI music player
         cliamp
-
-        # Rex-compatible client
-        flake.inputs.rex-rune.packages.${stdenv.hostPlatform.system}.default
       ]
       ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform spotify) spotify;
 
