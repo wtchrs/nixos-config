@@ -43,7 +43,6 @@
 
     overlays = {
       catnap = import ../../overlays/catnap;
-      neopane = import ../../overlays/neopane.nix;
     };
   };
 }
