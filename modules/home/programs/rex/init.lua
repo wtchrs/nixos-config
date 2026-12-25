@@ -38,8 +38,7 @@ local function find_rect(node, block_id)
     return nil
   end
 
-  return find_rect(node.split.before, block_id)
-    or find_rect(node.split.after, block_id)
+  return find_rect(node.split.before, block_id) or find_rect(node.split.after, block_id)
 end
 
 -- Floating panes are not part of the tiled layout, so they never count as
@@ -68,7 +67,7 @@ local function is_at_edge(view, block_id, direction)
   return false
 end
 
-rex.action{
+rex.action({
   name = "focus_pane_or_tab",
   title = "Focus Pane or Tab",
   description = "Move left or right between panes, then tabs at the edges.",
@@ -80,25 +79,25 @@ rex.action{
       error("direction must be left or right", 0)
     end
 
-    local view, view_error = rex.session.view{}
+    local view, view_error = rex.session.view({})
     if view_error then
       error(view_error, 0)
     end
 
     local _, focus_error
     if not is_at_edge(view, ctx.block_id, direction) then
-      _, focus_error = rex.session.focus_direction{ direction = direction, wrap = false }
+      _, focus_error = rex.session.focus_direction({ direction = direction, wrap = false })
     elseif direction == "left" then
-      _, focus_error = rex.session.focus_previous_window{ wrap = false }
+      _, focus_error = rex.session.focus_previous_window({ wrap = false })
     else
-      _, focus_error = rex.session.focus_next_window{ wrap = false }
+      _, focus_error = rex.session.focus_next_window({ wrap = false })
     end
 
     if focus_error then
       error(focus_error, 0)
     end
   end,
-}
+})
 
 local directions = { h = "left", j = "down", k = "up", l = "right" }
 for key, direction in pairs(directions) do
