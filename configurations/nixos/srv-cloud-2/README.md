@@ -16,7 +16,7 @@ nixos-rebuild switch --flake path:.#srv-cloud-2 \
 ## Installation
 
 **Installation erases `/dev/sda`.** Check the target disk against [disko.nix](disko.nix).
-Before reinstalling, verify that you can read a recent R2 snapshot with the original Restic password.
+Before reinstalling, [test a recent R2 snapshot](RECOVERY.md#test-a-snapshot) with the original Restic password.
 Keep off-server copies of that password, the R2 credentials, and the Atuin client encryption key.
 
 Replace `INSTALL_USER` and `KEY_PATH` with the current SSH login and private key path.
@@ -59,7 +59,7 @@ Create these root-owned files with mode `0600`.
 | `/etc/restic/srv-cloud-2.password` | One line with the repository password |
 
 Run `systemctl restart acme-order-renew-services.service` to request the certificate.
-**If restoring a snapshot, skip account creation and go to [Recovery](#recovery).**
+**If restoring a snapshot, skip account creation and follow the [recovery guide](RECOVERY.md).**
 
 For a new installation, start Caddy with `systemctl restart caddy`.
 Create the [Forgejo administrator](https://forgejo.org/docs/latest/admin/command-line/) as the `forgejo` user.
@@ -71,35 +71,3 @@ sudo -u forgejo forgejo admin user create --work-path /var/lib/forgejo \
 
 Temporarily enable `openRegistration` in [atuin-server.nix](services/atuin-server.nix) and deploy.
 Run `atuin register` on a configured client. Disable registration and deploy again.
-
-## Recovery
-
-Use one root Bash session on the replacement server.
-Run `restic-services-r2 snapshots --host srv-cloud-2 --tag services` and select a known-good `SNAPSHOT_ID`.
-
-```bash
-set -euo pipefail
-cd /
-restore=$(mktemp -d /var/tmp/services.XXXXXXXX)
-restic-services-r2 restore SNAPSHOT_ID --target "$restore"
-backup="$restore/var/backup"
-test -s "$backup/restic-stage/forgejo/data/forgejo.db"
-gzip -t "$backup/postgresql/atuin.sql.gz"
-```
-
-Wait for any running backup to finish. The commands below retain the initial service data.
-The [PostgreSQL dump](https://www.postgresql.org/docs/current/app-pgdump.html#APP-PGDUMP-OPTIONS) creates `atuin`, so load it through `postgres`.
-
-```bash
-systemctl stop caddy forgejo atuin
-mv -T /var/lib/forgejo /var/lib/forgejo.before-restore
-rsync -a --chown=forgejo:forgejo "$backup/restic-stage/forgejo/" /var/lib/forgejo/
-sudo -u postgres psql -X -d postgres -c 'ALTER DATABASE atuin RENAME TO atuin_before_restore'
-gzip -dc "$backup/postgresql/atuin.sql.gz" | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d postgres
-systemctl start forgejo atuin caddy
-systemctl is-active forgejo atuin caddy
-```
-
-From a tailnet client, open an existing Forgejo repository and run `atuin sync`.
-After verification, resume backups with `systemctl start restic-backups-services-r2.timer`.
-Remove the temporary restore directory and the two pre-restore copies when you no longer need them.
