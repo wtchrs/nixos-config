@@ -22,7 +22,7 @@
     history = {
       path = "${config.home.homeDirectory}/.zsh_history";
       size = 100000;
-      save = 10000000;
+      save = 100000;
       ignoreDups = true;
       ignoreSpace = true;
       extended = true;
@@ -34,7 +34,6 @@
 
     setOptions = [
       "HIST_REDUCE_BLANKS"
-      "INC_APPEND_HISTORY_TIME"
       # Show an expanded history reference such as !! before it runs.
       "HIST_VERIFY"
       # Keep Ctrl+S and Ctrl+Q from freezing and resuming the terminal.
