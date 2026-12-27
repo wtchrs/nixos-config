@@ -110,13 +110,18 @@ in
     };
 
     settings = {
-      # Prevent legacy migrations from changing defaults in this sparse config.
-      configVersion = 42;
+      # The settings schema version that this config follows.
+      # DMS migrates older versions at load time, so raise it only together with the migrated settings.
+      configVersion = 52;
 
       clockFormat = "24h";
       radiusStrength = 38;
       windSpeedUnit = "ms";
 
+      # Steps 0 to 4 scale animation durations by 0.5, 0.75, 1, 1.5, and 2.
+      motionDuration = 2;
+
+      controlCenterColumns = 8;
       controlCenterWidgets = [
         {
           id = "user";
@@ -345,6 +350,9 @@ in
         {
           id = "dock";
           name = "Dock";
+          # The dock shows only in the overview.
+          enabled = false;
+          smartAutoHide = false;
           openOnOverview = true;
           iconSize = 40;
           itemSpacing = 4;
@@ -437,9 +445,33 @@ in
               "systemTray"
               "clipboard"
               "notificationButton"
-              "cpuUsage"
-              "memUsage"
-              "battery"
+              {
+                id = "sysmon";
+                enabled = true;
+                popout = "processes";
+                metrics = [
+                  {
+                    device = "cpu";
+                    vals = [ "usage" ];
+                  }
+                ];
+              }
+              {
+                id = "sysmon";
+                enabled = true;
+                popout = "processes";
+                metrics = [
+                  {
+                    device = "memory";
+                    vals = [ "used" ];
+                  }
+                ];
+              }
+              {
+                id = "battery";
+                batteryStyle = "icon";
+                batteryDirection = "vertical";
+              }
               {
                 id = "controlCenterButton";
                 showMicPercent = true;
@@ -448,8 +480,10 @@ in
             noBackground = true;
 
             island = true;
+            islandPalette = "bright";
             islandInteractionMode = "click";
             islandMediaAutoSwitch = true;
+            islandMediaControls = false;
             islandCompactThickness = 36;
             gothCornerRadiusOverride = true;
             islandSatelliteFollowInterfaceStyle = false;
