@@ -1,17 +1,11 @@
 {
   config,
   flake,
-  lib,
   pkgs,
   ...
 }:
 
 let
-  # The HM module comes from the dms input, but the package comes from nixpkgs.
-  dmsInputVersion = flake.inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.dms-shell.version;
-  dmsInputMinor = lib.versions.majorMinor dmsInputVersion;
-  nixpkgsMinor = lib.versions.majorMinor pkgs.dux-shell.version;
-
   lockScreenWidgets = [
     {
       id = "lock_clock";
@@ -84,14 +78,6 @@ in
     flake.inputs.dms.homeModules.dank-material-shell
   ];
 
-  assertions = [
-    {
-      # Patch versions may differ: the stable branch often runs ahead of nixpkgs.
-      assertion = dmsInputMinor == nixpkgsMinor;
-      message = "The dms input is ${dmsInputVersion}, but nixpkgs dux-shell is ${pkgs.dux-shell.version}. Point the dms input at stable-${nixpkgsMinor} and review the DMS settings.";
-    }
-  ];
-
   # Calculation engines for the Calculator launcher plugin.
   home.packages = [
     pkgs.libqalculate
@@ -101,22 +87,6 @@ in
   programs.dank-material-shell = {
     enable = true;
     systemd.enable = true;
-
-    # Use the nixpkgs build: it matches the nixpkgs dux-greeter version.
-    # Umbriel 1.1 reads a bare workspace-switch argument as a workspace name and
-    # requires --index with --output, so the workspace switcher passes --index.
-    # The patch rebuilds DMS locally because the binary cache lacks this build.
-    package = pkgs.dux-shell.overrideAttrs (old: {
-      # The upstream preBuild embeds ../quickshell with make sync-shell, so patch it first.
-      preBuild = ''
-        chmod -R u+w ../quickshell
-        substituteInPlace ../quickshell/Services/CompositorService.qml \
-          --replace-fail \
-            'UmbrielService.action("workspace-switch", String(record.idx),' \
-            'UmbrielService.action("workspace-switch", "--index", String(record.idx),'
-      ''
-      + old.preBuild;
-    });
 
     # Plugin settings make plugin_settings.json a read-only store link, so the settings GUI cannot save changes.
     # The attribute name is the settings key, so it must match the manifest id.
