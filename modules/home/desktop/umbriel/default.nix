@@ -66,7 +66,6 @@ in
         QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
         # Fall back to XWayland for SDL games that lack Wayland support.
         SDL_VIDEODRIVER = "wayland,x11";
-        MOZ_DISABLE_RDD_SANDBOX = "1";
       };
 
       output."eDP-1".scale = 1.25;
