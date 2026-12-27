@@ -15,7 +15,6 @@ in
     inputs.home-manager.nixosModules.home-manager
 
     ./core/base.nix
-    ./core/cache.nix
   ];
 
   nixpkgs = {

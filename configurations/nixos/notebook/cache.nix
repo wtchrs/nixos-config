@@ -1,4 +1,5 @@
 {
+  # These keys can authorize any store path. Keep this trust local to the notebook.
   nix.settings = {
     substituters = [
       "https://nix-community.cachix.org"

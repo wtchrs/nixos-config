@@ -36,6 +36,7 @@ in
     self.nixosModules.graphics-grub-theme
 
     ./hardware-configuration.nix
+    ./cache.nix
     ./gpu.nix
     ./nix-ld.nix
     ./neru.nix
