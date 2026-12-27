@@ -40,7 +40,7 @@ in
 
       unfocused-split-opacity = 0.8;
 
-      clipboard-read = "allow";
+      clipboard-read = "ask";
       clipboard-write = "allow";
       #copy-on-select = "clipboard";
 

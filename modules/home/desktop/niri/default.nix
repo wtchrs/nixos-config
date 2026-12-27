@@ -6,7 +6,11 @@
 let
   openGhosttyCwd = pkgs.writeShellApplication {
     name = "niri-open-ghostty-cwd";
-    runtimeInputs = [ pkgs.jq ];
+    runtimeInputs = with pkgs; [
+      coreutils
+      jq
+      procps
+    ];
     text = builtins.readFile ./scripts/niri-open-ghostty-cwd.sh;
   };
 in

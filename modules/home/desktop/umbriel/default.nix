@@ -13,7 +13,11 @@ let
 
   openGhosttyCwd = pkgs.writeShellApplication {
     name = "umbriel-open-ghostty-cwd";
-    runtimeInputs = [ pkgs.jq ];
+    runtimeInputs = with pkgs; [
+      coreutils
+      jq
+      procps
+    ];
     text = builtins.readFile ./scripts/umbriel-open-ghostty-cwd.sh;
   };
 in

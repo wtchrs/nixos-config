@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-layout=$(niri msg -j windows)
+layout=$(niri msg -j windows 2>/dev/null || true)
 
 # Fallback if layout is empty or not a json
 if ! jq -e . >/dev/null 2>&1 <<<"$layout"; then
@@ -25,9 +25,8 @@ fi
 # pgrep exits 1 when Ghostty has no child process; fall back to the Ghostty PID.
 child_pid=$(pgrep -P "$focused_pid" --oldest || true)
 target_pid="${child_pid:-$focused_pid}"
-cwd=$(readlink "/proc/${target_pid}/cwd")
 
-if [[ -d "$cwd" ]]; then
+if cwd=$(readlink "/proc/${target_pid}/cwd") && [[ -d "$cwd" ]]; then
   ghostty --working-directory="$cwd" &
 else
   # Fallback if directory resolution fails
