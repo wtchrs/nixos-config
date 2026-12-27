@@ -484,6 +484,7 @@ in
             islandInteractionMode = "click";
             islandMediaAutoSwitch = true;
             islandMediaControls = false;
+            islandDashTabs = true;
             islandCompactThickness = 36;
             gothCornerRadiusOverride = true;
             islandSatelliteFollowInterfaceStyle = false;
