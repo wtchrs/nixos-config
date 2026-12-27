@@ -2,97 +2,70 @@
 
 Personal Nix flake for NixOS hosts and standalone Home Manager profiles.
 
-## Outputs
+## Configurations
 
-- `nixosConfigurations`: `notebook`, `vm`, `srv-cloud-2`
-- `homeConfigurations`: `archlinux@notebook`, `ubuntu@srv-cloud-1`
-- `nixosModules`: reusable NixOS modules exported from `modules/nixos`
-- `homeModules`: reusable Home Manager modules exported from `modules/home`
-- `overlays`: package overlays used by this flake
-- `packages.<system>.neovim`: the configured Neovim; run it with `nix run github:wtchrs/nixos-config#neovim`
-- `packages.<system>.zsh-startup`: measures interactive zsh startup and compares saved reports; run `nix run .#zsh-startup -- --help`
-- `packages.<system>.tms`: the tmux session selector bound to `prefix s`
-
-## Layout
-
-- `flake.nix`: delegates flake assembly to `nixos-unified`.
-- `modules/flake-parts/`: defines flake outputs, checks, the treefmt formatter, dev shells, modules, packages, and overlays.
-- `configurations/nixos/<host>/default.nix`: entry point for each NixOS host.
-- `configurations/home/<profile>/default.nix`: entry point for each standalone Home Manager profile.
-- `modules/nixos/`: shared NixOS modules.
-- `modules/home/`: shared Home Manager modules.
-- `overlays/`: local package overlays.
-- `packages/neovim/`: Neovim configuration and package. See [its README](packages/neovim/README.md).
-- `lib/colors.nix`: the hand-written colors exported as `lib.colors`. Configurations reference its role names. Built-in app themes are selected by name in their own modules.
-- `lib/zenwritten.nix`: the Zenwritten palettes exported as `lib.zenwritten`. `darkLifted` raises the dark palette to a brighter luminance level with the same contrast ratios. Zed uses `darkLifted`. VSCode applies the same lift to its theme file with `liftedChannels`.
-- `lib/proton-runtime.nix`: shared Proton runtime helper exported as `lib.proton-runtime`.
-
-## Shared Modules
-
-Configurations select exported feature modules explicitly:
-
-- `nixosModules.default` imports the base system, cache, and Home Manager integration. `nixosModules.cli` includes the configured Neovim. `remote-access` enables SSH and Tailscale, and `docker` enables Docker.
-- `homeModules.core` imports the shared shell and CLI configuration. `homeModules.editors` installs Neovim and Vim, `development` installs Node.js and pnpm, and `documents` provides typesetting and document processing tools.
-- `homeModules.development-database-tools` configures pgcli and mycli and is explicitly imported by both notebook profiles.
+| Configuration | Platform | Type |
+| --- | --- | --- |
+| [`notebook`](configurations/nixos/notebook/default.nix) | x86_64-linux | NixOS |
+| [`vm`](configurations/nixos/vm/default.nix) | x86_64-linux | NixOS |
+| [`srv-cloud-2`](configurations/nixos/srv-cloud-2/README.md) | aarch64-linux | NixOS |
+| [`archlinux@notebook`](configurations/home/archlinux@notebook/default.nix) | x86_64-linux | Home Manager |
+| [`ubuntu@srv-cloud-1`](configurations/home/ubuntu@srv-cloud-1/default.nix) | aarch64-linux | Home Manager |
 
 ## Usage
 
-Apply a NixOS host:
+Run local commands from the repository root.
+Use `path:.` to include untracked files.
+
+Apply the NixOS notebook configuration.
 
 ```bash
-sudo nixos-rebuild switch --flake .#notebook
+sudo nixos-rebuild switch --flake path:.#notebook
 ```
 
-Apply a standalone Home Manager profile:
+On Arch Linux, apply the standalone Home Manager profile.
 
 ```bash
-home-manager switch --flake .#archlinux@notebook
+home-manager switch --flake 'path:.#archlinux@notebook'
 ```
 
-Run checks:
+For remote deployment, installation, and recovery, see the [srv-cloud-2 guide](configurations/nixos/srv-cloud-2/README.md).
+
+Run a package independently of a profile.
 
 ```bash
-nix flake check
+nix run path:.#neovim
+nix run path:.#zsh-startup -- --help
+nix run path:.#tms
 ```
 
-Format files:
+See the [Neovim guide](packages/neovim/README.md) for use outside this checkout.
+`zsh-startup` measures interactive Zsh startup and compares saved reports.
+`tms` opens the tmux session selector bound to `prefix s`.
+
+## Development
 
 ```bash
-nix fmt
+# Evaluate both architectures without building.
+nix flake check path:. --all-systems --no-build --no-write-lock-file
+
+# Build checks for the local platform, including host and home configurations.
+nix flake check path:.
+
+# Format Nix, Lua, Go, and shell files.
+nix run "path:.#formatter.$(uname -m)-linux"
 ```
 
-`nix fmt` runs treefmt with nixfmt, stylua, gofmt, and shfmt.
-The formatter configuration is in `modules/flake-parts/checks.nix`.
-`nix flake check` also runs `checks.<system>.treefmt`, which fails when a file is not formatted.
+To add a profile, create `configurations/nixos/<host>/default.nix` or `configurations/home/<profile>/default.nix`.
+Import shared modules through `self.nixosModules` and `self.homeModules`.
+Register the profile in [configurations.nix](modules/flake-parts/configurations.nix).
 
-## Adding Configurations
+## Layout
 
-Add NixOS hosts under `configurations/nixos/<host>/default.nix` and register them in `modules/flake-parts/configurations.nix`.
-
-Add standalone Home Manager profiles under `configurations/home/<profile>/default.nix` and register them in `modules/flake-parts/configurations.nix`.
-
-Configuration entries should import shared modules through `self.nixosModules.*` and `self.homeModules.*`.
-
-## srv-cloud-2 Installation
-
-`srv-cloud-2` uses `disko`; installing with `nixos-anywhere` repartitions the disks declared in `configurations/nixos/srv-cloud-2/disko.nix`. This is destructive.
-
-```bash
-nix run github:nix-community/nixos-anywhere -- \
-  --flake .#srv-cloud-2 \
-  --target-host <user>@<server-ip> \
-  -i <private-key-path> \
-  --build-on local \
-  --copy-host-keys \
-  --generate-hardware-config nixos-generate-config ./configurations/nixos/srv-cloud-2/hardware-configuration.nix \
-  --print-build-logs
-```
-
-Deploy later changes from another machine. The server is `aarch64-linux`, so it builds the configuration itself; sudo asks for the `nixos` password.
-
-```bash
-nixos-rebuild switch --flake .#srv-cloud-2 \
-  --build-host nixos@<server-ip> \
-  --target-host nixos@<server-ip> \
-  --sudo --ask-sudo-password
-```
+- [flake.nix](flake.nix) pins the inputs through [flake.lock](flake.lock) and assembles the flake with flake-parts.
+- [modules/flake-parts/](modules/flake-parts/) defines outputs, checks, the formatter, and development shells.
+- [configurations/](configurations/) selects modules for each host and standalone profile.
+- [modules/nixos/](modules/nixos/) and [modules/home/](modules/home/) contain shared system and user settings.
+- [packages/](packages/) contains Neovim and `zsh-startup`. The [tms source](modules/home/shell/tmux/session/) lives with tmux.
+- [overlays/](overlays/) contains local package overrides.
+- [lib/](lib/) provides color palettes and the Proton runtime helper.
