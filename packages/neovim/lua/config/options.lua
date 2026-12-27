@@ -17,6 +17,43 @@ vim.o.exrc = true
 -- Dropbar provides the statusline breadcrumbs.
 vim.g.trouble_lualine = false
 
+local has_wayland_clipboard = vim.env.WAYLAND_DISPLAY and vim.fn.executable("wl-copy") == 1
+local has_x11_clipboard = vim.env.DISPLAY and (vim.fn.executable("xclip") == 1 or vim.fn.executable("xsel") == 1)
+local has_desktop_clipboard = vim.fn.has("mac") == 1 or has_wayland_clipboard or has_x11_clipboard
+
+-- Without a desktop clipboard, such as in Rex panes and SSH sessions, copy with OSC 52, which
+-- reaches the clipboard of the attached terminal. tmux ignores OSC 52 from programs by default,
+-- so leave it to Neovim's tmux provider.
+-- Terminals often ignore OSC 52 reads or prompt for them, so paste returns the last text copied
+-- in this Neovim.
+if not has_desktop_clipboard and not vim.env.TMUX then
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local last_copy = {}
+
+  local function copy(register)
+    local send = osc52.copy(register)
+    return function(lines, regtype)
+      last_copy[register] = { lines, regtype }
+      send(lines)
+    end
+  end
+
+  local function paste(register)
+    return function()
+      return last_copy[register] or { {}, "" }
+    end
+  end
+
+  vim.g.clipboard = {
+    name = "OSC 52 (copy only)",
+    copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+    paste = { ["+"] = paste("+"), ["*"] = paste("*") },
+  }
+
+  -- LazyVim clears this option in SSH sessions.
+  vim.opt.clipboard = "unnamedplus"
+end
+
 -- Align the cursor line number to the left and all other numbers to the right.
 function _G.NeovimCustomStatuscolumn()
   local column = LazyVim.statuscolumn()
