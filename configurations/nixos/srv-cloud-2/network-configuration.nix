@@ -6,19 +6,15 @@ let
   ];
 in
 {
-  # Enable ssh root login
   services.openssh.settings = {
-    PermitRootLogin = "prohibit-password";
+    PermitRootLogin = "no";
     KbdInteractiveAuthentication = false;
   };
 
   # sudo needs password
   security.sudo.wheelNeedsPassword = true;
 
-  users.users = {
-    root.openssh.authorizedKeys.keys = authorizedSshKeys;
-    ${username}.openssh.authorizedKeys.keys = authorizedSshKeys;
-  };
+  users.users.${username}.openssh.authorizedKeys.keys = authorizedSshKeys;
 
   services.tailscale = {
     enable = true;

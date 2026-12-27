@@ -21,6 +21,7 @@ Keep off-server copies of that password, the R2 credentials, and the Atuin clien
 
 Replace `INSTALL_USER` and `KEY_PATH` with the current SSH login and private key path.
 For access after reboot, verify your public key in [network-configuration.nix](network-configuration.nix).
+For installation only, set `PermitRootLogin = "prohibit-password";` and add `users.users.root.openssh.authorizedKeys.keys = authorizedSshKeys;` there.
 
 ```bash
 nix run github:nix-community/nixos-anywhere -- \
@@ -46,7 +47,7 @@ tailscale ip -4
 
 Keep the root session open until `sudo -v` succeeds in a separate `nixos` SSH session.
 Check that the Tailscale address matches `tailscaleIP` in [caddy.nix](services/caddy.nix) and the DNS records for `git.wtchrs.xyz` and `atuin.wtchrs.xyz`.
-If you change the Nix configuration, [deploy it](#deployment) from the workstation.
+Revert both temporary SSH changes and [deploy](#deployment) from the workstation. Continue with `sudo -i` in the `nixos` session.
 
 For a restore, run `systemctl stop restic-backups-services-r2.timer` before installing credentials.
 Create these root-owned files with mode `0600`.
