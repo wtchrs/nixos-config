@@ -48,7 +48,7 @@
 
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     # Use its own nixpkgs for cache
-    rex-rune.url = "github:shuv1337/rex-rune/v0.23.1";
+    rex-rune.url = "github:shuv1337/rex-rune/v0.24.0";
 
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
