@@ -97,6 +97,9 @@ in
     # Do not accept SSH logins. remote-access still provides Tailscale.
     openssh.enable = lib.mkForce false;
 
+    # Override the empty operator from remote-access for desktop controls.
+    tailscale.extraSetFlags = lib.mkForce [ "--operator=${username}" ];
+
     # live tree of systemd jobs on the boot/poweroff console.
     bootvine.enable = true;
     blueman.enable = true;
