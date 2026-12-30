@@ -1,5 +1,16 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
+let
+  backup = config.services.restic.backups.services-r2;
+  stage = "/var/backup/restic-stage/forgejo";
+  dump = "${config.services.postgresqlBackup.location}/atuin.sql.gz";
+  hook = "${pkgs.runtimeShell} ${./backup.sh}";
+in
 {
   services.postgresqlBackup = {
     enable = true;
@@ -21,11 +32,12 @@
     # in `/etc/restic/srv-cloud-2.password`
     passwordFile = "/etc/restic/srv-cloud-2.password";
 
-    initialize = true;
+    # Provision the repository explicitly. A bad URL must fail before downtime.
+    initialize = false;
 
     paths = [
-      "/var/backup/restic-stage/forgejo"
-      "/var/backup/postgresql/atuin.sql.gz"
+      stage
+      dump
     ];
 
     extraBackupArgs = [
@@ -46,39 +58,42 @@
     ];
 
     runCheck = true;
-
-    backupPrepareCommand = ''
-      #!${pkgs.runtimeShell}
-      set -euo pipefail
-      umask 077
-
-      # Abort the backup if the database dump fails.
-      systemctl start postgresqlBackup-atuin.service
-
-      install -d -m 0700 /var/backup/restic-stage
-      install -d -m 0700 /var/backup/restic-stage/forgejo
-
-      was_active=0
-      if systemctl is-active --quiet forgejo.service; then
-        was_active=1
-        trap 'systemctl start forgejo.service' EXIT
-        systemctl stop forgejo.service
-      fi
-
-      rsync --archive --delete \
-        ${config.services.forgejo.stateDir}/ \
-        /var/backup/restic-stage/forgejo/
-
-      if [ "$was_active" -eq 1 ]; then
-        systemctl start forgejo.service
-        trap - EXIT
-      fi
-    '';
   };
 
-  systemd.services.restic-backups-services-r2.path = [
-    pkgs.coreutils
-    pkgs.rsync
-    pkgs.systemd
-  ];
+  systemd.services.restic-backups-services-r2 = {
+    path = [
+      backup.package
+      pkgs.coreutils
+      pkgs.gzip
+      pkgs.jq
+      pkgs.rsync
+      pkgs.sqlite
+      pkgs.systemd
+    ];
+
+    serviceConfig = {
+      # Let the hooks report missing credentials even if the file is absent.
+      EnvironmentFile = lib.mkForce "-${backup.environmentFile}";
+      StateDirectory = "backup-health";
+      StateDirectoryMode = "0700";
+      UMask = "0077";
+      TimeoutStartSec = "6h";
+      TimeoutStopSec = "3min";
+    };
+
+    preStart = lib.mkBefore ''
+      ${hook} prepare ${
+        lib.escapeShellArgs [
+          config.services.forgejo.stateDir
+          stage
+          dump
+        ]
+      }
+    '';
+    # The oneshot reaches ExecStartPost only after backup, prune and check.
+    postStart = ''touch "$RUNTIME_DIRECTORY/completed"'';
+    postStop = lib.mkBefore ''
+      ${hook} finish
+    '';
+  };
 }

@@ -49,7 +49,8 @@ Keep the root session open until `sudo -v` succeeds in a separate `nixos` SSH se
 Check that the Tailscale address matches `tailscaleIP` in [caddy.nix](services/caddy.nix) and the DNS records for `git.wtchrs.xyz` and `atuin.wtchrs.xyz`.
 Revert both temporary SSH changes and [deploy](#deployment) from the workstation. Continue with `sudo -i` in the `nixos` session.
 
-For a restore, run `systemctl stop restic-backups-services-r2.timer` before installing credentials.
+Run `systemctl stop restic-backups-services-r2.timer` before installing credentials.
+Wait for any running backup to finish.
 Create these root-owned files with mode `0600`.
 
 | File | Contents |
@@ -71,3 +72,32 @@ sudo -u forgejo forgejo admin user create --work-path /var/lib/forgejo \
 
 Temporarily enable `openRegistration` in [atuin-server.nix](services/atuin-server.nix) and deploy.
 Run `atuin register` on a configured client. Disable registration and deploy again.
+
+## Backups
+
+On a new installation, verify the R2 bucket and prefix before creating a repository.
+Run `restic-services-r2 init` **only for a new, empty repository**.
+For an existing repository, verify access with `restic-services-r2 snapshots`.
+Leave the timer stopped during [recovery](RECOVERY.md).
+
+Run the first backup in a maintenance window. It briefly stops an active Forgejo instance.
+The job checks repository access, the Atuin dump and available staging space first.
+It restarts Forgejo after the copy, before validating and uploading the staged files.
+An inactive instance stays inactive.
+
+```bash
+systemctl start restic-backups-services-r2.service
+cat /var/lib/backup-health/backup.json
+restic-services-r2 snapshots --host srv-cloud-2 --tag services --latest 1
+```
+
+After the first successful backup, run `systemctl start restic-backups-services-r2.timer`.
+The timer runs daily between 04:00 and 04:15 server time.
+The status file records UTC timestamps. `lastSuccess` advances only after backup, retention, and the Restic check succeed.
+Investigate `failed`, a stale `running` status, or a missing daily success.
+Check Forgejo first if the job failed during the copy.
+
+```bash
+systemctl status forgejo.service restic-backups-services-r2.timer
+journalctl -u restic-backups-services-r2.service -u postgresqlBackup-atuin.service -u forgejo.service --since yesterday
+```

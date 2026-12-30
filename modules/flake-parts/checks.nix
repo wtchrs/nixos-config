@@ -71,6 +71,24 @@ in
         // homeChecks
         // neovimChecks
         // {
+          services-backup =
+            pkgs.runCommand "services-backup-check"
+              {
+                nativeBuildInputs = with pkgs; [
+                  gzip
+                  jq
+                  restic
+                  rsync
+                  sqlite
+                ];
+              }
+              ''
+                install -Dm755 ${../../configurations/nixos/srv-cloud-2/tests/systemctl.sh} bin/systemctl
+                patchShebangs bin
+                bash ${../../configurations/nixos/srv-cloud-2/tests/backup.sh} \
+                  ${../../configurations/nixos/srv-cloud-2/services/backup.sh} "$PWD/bin"
+                touch "$out"
+              '';
           statix = statixCheck;
           zsh-startup = self'.packages.zsh-startup;
           tms = self'.packages.tms;
