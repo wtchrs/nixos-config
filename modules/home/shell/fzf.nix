@@ -51,7 +51,17 @@ let
 
           printf "%s\tlocal\t-\t%s\n", path, display
         }'
-    } | ${pkgs.gawk}/bin/awk -F '\t' '!seen[$1]++'
+    } | ${pkgs.gawk}/bin/awk -F '\t' '{
+      # fd appends a slash to directories. Keep the original row for fzf.
+      key = $1
+      if (key != "/")
+        sub(/\/+$/, "", key)
+
+      if (key in seen)
+        next
+      seen[key] = 1
+      print
+    }'
   '';
 
   fzfAltCOptions = [
