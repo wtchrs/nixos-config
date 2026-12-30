@@ -63,6 +63,8 @@
       device = "host0";
       fsType = "9p";
       options = [
+        "nofail"
+        "x-systemd.automount"
         "trans=virtio"
         "version=9p2000.L"
         "msize=262144"
