@@ -2,7 +2,8 @@
   programs.claude-code = {
     enable = true;
 
-    # Install Claude Code with pnpm instead of Nix to follow the latest releases.
+    # Install Claude Code with its official installer instead of Nix to follow
+    # the latest releases.
     package = null;
 
     # Allows Claude Code to write its own settings.

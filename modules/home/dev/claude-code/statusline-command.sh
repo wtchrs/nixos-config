@@ -55,14 +55,9 @@ fi
 
 latest=$(jq -r '.latest // empty' "$tags_file" 2>/dev/null)
 
-# The pnpm shim names the installed package, which can be newer than the
-# running session after `pnpm up -g`.
-shim="${PNPM_HOME:-$HOME/.local/share/pnpm}/bin/claude"
-shim_target=$(sed -n 's/^# cmd-shim-target=//p' "$shim" 2>/dev/null)
-installed=""
-if [ -n "$shim_target" ]; then
-  installed=$(jq -r '.version // empty' "${shim_target%/bin/*}/package.json" 2>/dev/null)
-fi
+# The launcher links to an executable named after the installed version, which
+# can be newer than the running session after `claude update`.
+installed=$(basename "$(readlink "$HOME/.local/bin/claude")")
 
 sep=$(printf ' \033[2m·\033[0m ')
 parts=()

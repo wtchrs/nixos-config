@@ -41,8 +41,11 @@ local function tab_item(index, window)
 
   local name = window.label
   if process and process.foreground then
-    -- Claude Code runs as claude.exe, even on Linux.
-    name = process.foreground.name:gsub("%.exe$", "")
+    name = process.foreground.name
+    -- The Claude Code executable is named after its version, such as 2.1.358.
+    if name:match("^%d+%.%d+%.%d+$") then
+      name = "claude"
+    end
   end
 
   local subtitle = nil
@@ -206,3 +209,24 @@ end
 -- Resize mode replaces tmux's repeatable resize keys. Escape leaves it.
 rex.mode("resize", { exclusive = true })
 rex.bind("ctrl+b>r", "client.mode.enter", { name = "resize" })
+
+-- Workaround: Codex reports the absolute path of its executable when it asks to
+-- be resumed. That path contains the version, and resume rules accept only exact
+-- paths. Rex resumes a program only if it was already trusted when the server
+-- stopped, so reload this file after a Codex update. Remove this when the
+-- built-in rule trusts the path that Codex reports.
+local function codex_programs()
+  local programs = { "codex" }
+
+  local pattern = '"$HOME"/.codex/packages/standalone/releases/*/bin/codex'
+  local result = rex.exec({ "sh", "-c", "ls -d " .. pattern }, { timeout = 5 })
+  if result and result.ok then
+    for path in result.stdout:gmatch("[^\n]+") do
+      table.insert(programs, path)
+    end
+  end
+
+  return programs
+end
+
+rex.set("resume.trust.codex.command", { codex_programs(), "resume", rex.match.uuid })
