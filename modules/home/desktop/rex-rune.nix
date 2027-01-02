@@ -1,8 +1,15 @@
-{ flake, pkgs, ... }:
+{
+  config,
+  flake,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   inherit (flake.self.lib.colors) terminal ui;
 
+  jsonFormat = pkgs.formats.json { };
   tomlFormat = pkgs.formats.toml { };
 
   # Rex Rune adjusts interface colors that lack contrast, but not terminal colors.
@@ -56,6 +63,29 @@ let
       ];
     };
   };
+
+  # Only settings that differ from the defaults. Leave machine-specific lists,
+  # such as `hosts`, to Rex Rune, because the merge replaces whole lists.
+  settings = {
+    chrome_theme = "custom:nord-black";
+    terminal_theme = "follow_chrome";
+    font_family = "Sarasa Mono K";
+    vertical_tabs = true;
+
+    interface = {
+      app_icon = "spookie";
+      toolbar = "on_hover";
+      close_confirm = "if_program";
+
+      background_opacity = 0.6;
+      background_blur = 100;
+
+      tab_numbers = true;
+      tab_icon_count = 2;
+      tab_icon_color = "always";
+      tab_icon_tiles = true;
+    };
+  };
 in
 {
   # Rex-compatible client
@@ -63,8 +93,20 @@ in
     flake.inputs.rex-rune.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
-  # Rex Rune owns workspace.json, which stores the selected theme.
-  # Select this theme in Settings > Interface > Theme.
   xdg.configFile."rex-rune/themes/nord-black.toml".source =
     tomlFormat.generate "rex-rune-nord-black.toml" nordBlack;
+
+  # Rex Rune replaces workspace.json when it saves, so the file cannot be a symlink.
+  # Each activation restores the settings above and keeps all others.
+  # Rex Rune reads the file only at startup.
+  home.activation.rexRuneSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
+    lib.hm.generators.mkImpureConfigMerger {
+      inherit pkgs;
+      format = "json";
+      empty = "{}";
+      jqOperation = "$dynamic * $static";
+      path = "${config.xdg.configHome}/rex-rune/workspace.json";
+      staticSettings = jsonFormat.generate "rex-rune-settings.json" settings;
+    }
+  );
 }
