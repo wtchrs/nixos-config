@@ -25,8 +25,98 @@ rex.bind("ctrl+b>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+b>g", "pane.split", { direction = "down" })
 rex.bind("ctrl+b>z", "pane.zoom")
 rex.bind("ctrl+b>x", "pane.close")
+rex.bind("ctrl+b>ctrl+space", "move_pane")
 rex.bind("ctrl+b>[", "pane.copy_mode")
 rex.bind("alt+t", "pane.new_floating")
+
+-- Describe a tab by the program in its focused pane. Tab labels do not follow
+-- the running program, so they serve only as a fallback.
+local function tab_item(index, window)
+  local terminal = "com.superlogical.terminal"
+  local target = { block_id = window.focused_block_id }
+  local process = rex.block.call(terminal, "process", target)
+  local terminal_title = rex.block.call(terminal, "title", target)
+
+  local name = window.label
+  if process and process.foreground then
+    -- Claude Code runs as claude.exe, even on Linux.
+    name = process.foreground.name:gsub("%.exe$", "")
+  end
+
+  local subtitle = nil
+  if terminal_title then
+    subtitle = terminal_title.title
+  end
+
+  return {
+    id = window.focused_block_id,
+    title = index .. ": " .. name,
+    subtitle = subtitle,
+    icon = "terminal",
+  }
+end
+
+rex.action({
+  name = "move_pane",
+  title = "Move Pane to Tab…",
+  description = "Move the focused pane to a new tab or another tab.",
+  run = function(ctx)
+    local view, view_error = rex.session.view({})
+    if view_error then
+      error(view_error, 0)
+    end
+
+    local new_tab = "new"
+    local items = { { id = new_tab, title = "New tab", icon = "plus" } }
+    for index, window in ipairs(view.windows) do
+      if window.window_id ~= view.active_window_id then
+        table.insert(items, tab_item(index, window))
+      end
+    end
+
+    local anchor_id, reason = rex.ui.pick({ title = "Move pane to", items = items })
+    if reason == "cancelled" then
+      return
+    elseif not anchor_id then
+      error("could not ask for a tab: " .. reason, 0)
+    end
+
+    -- Rex cannot create a window from an existing pane. Create one with a
+    -- placeholder, move the pane beside it, then close the placeholder.
+    local placeholder_id = nil
+    if anchor_id == new_tab then
+      local window, window_error = rex.session.new_window({
+        focus = false,
+        layout = rex.layout.block({
+          flavor = "com.superlogical.terminal.shell",
+          options = { shell = "none", command = { "sleep", "60" } },
+        }),
+      })
+      if window_error then
+        error(window_error, 0)
+      end
+      placeholder_id = window.block_ids[1]
+      anchor_id = placeholder_id
+    end
+
+    local _, move_error = rex.session.move_block({
+      block_id = ctx.block_id,
+      anchor_block_id = anchor_id,
+    })
+
+    local close_error = nil
+    if placeholder_id then
+      _, close_error = rex.call("block.close", {
+        session_id = ctx.session_id,
+        block_id = placeholder_id,
+      })
+    end
+
+    if move_error or close_error then
+      error(move_error or close_error, 0)
+    end
+  end,
+})
 
 -- Return the rectangle of a block in a tiled layout, or nil if it is absent.
 local function find_rect(node, block_id)
