@@ -23,6 +23,8 @@ rex.bind("ctrl+b>shift+4", "session.rename")
 -- Panes
 rex.bind("ctrl+b>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+b>g", "pane.split", { direction = "down" })
+rex.bind("ctrl+b>ctrl+v", "pane.split", { direction = "right" })
+rex.bind("ctrl+b>ctrl+g", "pane.split", { direction = "down" })
 rex.bind("ctrl+b>z", "pane.zoom")
 rex.bind("ctrl+b>x", "pane.close")
 rex.bind("ctrl+b>ctrl+space", "move_pane")
